@@ -1,0 +1,1 @@
+enum SelectReportToShow{plantasModels, tanqueModels, medioModels, germinadorModels}

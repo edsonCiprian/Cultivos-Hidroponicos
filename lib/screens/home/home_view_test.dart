@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hydro_app/screens/home/setting_test.dart';
+import '../../bloc/blocs.dart';
+import '../actuadores/actuatos_screen.dart';
+import '../sensores/sensores_screen.dart';
+import 'homepage_greeniot.dart';
+import 'new_home_page.dart';
+
+
+class HomeScreen12 extends StatelessWidget {
+  const HomeScreen12({Key? key}) : super(key: key);
+
+  static Page page() => const MaterialPage<void>(child: HomeScreen12());
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<BottonNavigationBloc>(
+      create: (context)=> BottonNavigationBloc(),
+      child: const HomeView(),
+    );
+  }
+}
+
+class HomeView extends StatelessWidget {
+  const HomeView({
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocBuilder<BottonNavigationBloc, BottonNavigationState>(
+          builder: (context, state) {
+            if (state.status == BottonNavigationStatus.settings) {
+              return GreenIotHomePage();
+            } else if (state.status == BottonNavigationStatus.sensors) {
+              return const SensoresGridView();
+            } else if (state.status == BottonNavigationStatus.report) {
+              return HomePage1();
+            }else if (state.status == BottonNavigationStatus.actuators) {
+              return ActuatorsGridView();
+            }else if (state.status == BottonNavigationStatus.home) {
+              return ConfigHomePageTest();
+              // return NutrientSolutionScreen();
+            }
+            return Container();
+          }),
+      bottomNavigationBar: CustomBottonNavBar(),
+    );
+  }
+}
+
+class CustomBottonNavBar extends StatelessWidget {
+  const CustomBottonNavBar({
+    Key? key,
+  }) : super(key: key);
+  final int index = 0;
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<BottonNavigationBloc, BottonNavigationState>(
+      //buildWhen: (previous, current ) => previous.status != current.status,
+      builder: (context, state) {
+        return BottomNavigationBar(
+          elevation: 0,
+          currentIndex: state.index,
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: Colors.red,
+          selectedFontSize: 15,
+          unselectedFontSize: 12,
+          backgroundColor: Colors.black,
+
+          items: const [
+            BottomNavigationBarItem(icon: Icon(Icons.settings, color: Colors.white,), label: "Settings"),
+            BottomNavigationBarItem(icon: Icon(Icons.sensors, color: Colors.white), label: "Sensors"),
+            BottomNavigationBarItem(icon: Icon(Icons.report, color: Colors.white), label: "Reports"),
+            BottomNavigationBarItem(icon: Icon(Icons.edgesensor_high_sharp, color: Colors.white), label: "Actuators"),
+            BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.white), label: "Home"),
+          ],
+
+          onTap: (index) {
+            if (index == 0) {
+              context.read<BottonNavigationBloc>().add(BottonNavigationSettingsChangedEvent(BottonNavigationStatus.settings));
+            } else if (index == 1) {
+              context.read<BottonNavigationBloc>().add(BottonNavigationSensorsChangedEvent(BottonNavigationStatus.sensors));
+            } else if (index == 2) {
+              context.read<BottonNavigationBloc>().add(BottonNavigationReportChangedEvent(BottonNavigationStatus.report));
+            }else if (index == 3) {
+              context.read<BottonNavigationBloc>().add(BottonNavigationActuatorsChangedEvent(BottonNavigationStatus.actuators));
+            }else if (index == 4) {
+              context.read<BottonNavigationBloc>().add(BottonNavigationHomeChangedEvent(BottonNavigationStatus.home));
+            }
+          },
+        );
+      },
+    );
+
+  }
+}

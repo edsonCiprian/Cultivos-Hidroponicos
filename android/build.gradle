@@ -1,0 +1,29 @@
+buildscript {
+    repositories {
+        google()  // Repositorio de Google
+        mavenCentral()  // Repositorio central
+    }
+    dependencies {
+        // Añadir la dependencia del plugin de Google Services
+        classpath 'com.google.gms:google-services:4.4.2'  // Versión del plugin
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

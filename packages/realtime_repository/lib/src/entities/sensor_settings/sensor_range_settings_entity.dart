@@ -1,0 +1,178 @@
+
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:equatable/equatable.dart';
+import 'package:realtime_repository/realtime_repository.dart';
+import 'package:uuid/uuid.dart';
+
+class SensorSettingRange extends Equatable{
+  final double ? valorMinimo;
+  final double ? valorMaximo;
+
+  const SensorSettingRange({
+    double? valorMinimo,
+    double? valorMaximo,
+  }):this.valorMinimo = valorMinimo ?? 0,
+     this.valorMaximo = valorMaximo ?? 0;
+
+  Map<String,dynamic> toJson(){
+    return{
+      'valorMinimo': this.valorMinimo,
+      'valorMaximo': this.valorMaximo,
+    };
+  }
+  static  const empty =  SensorSettingRange(valorMinimo: 0, valorMaximo: 0);
+  bool get isEmpty => this !=SensorSettingRange.empty;
+  bool get isNotEmpty => this != SensorSettingRange.empty;
+  static SensorSettingRange fromJson(Map<String,dynamic> sensorMap){
+    return SensorSettingRange(
+        valorMinimo : double.tryParse(sensorMap['valorMinimo'].toString()),
+        valorMaximo : double.tryParse(sensorMap['valorMaximo'].toString()),
+    );
+  }
+
+  Map<String, Object?> toDocument(){
+    return {
+      'valorMinimo': valorMinimo,
+      'valorMaximo': valorMaximo,
+    };
+  }
+
+  @override
+  // TODO: implement props
+  List<Object?> get props => [valorMinimo, valorMaximo];
+
+
+}
+class SensoresRangeSettingsEntity extends GenericEntity{
+  //Atributos
+  final String id;
+  final SensorSettingRange? conductividadElectrica;
+  final SensorSettingRange? humedad;
+  final SensorSettingRange? lux;
+  final SensorSettingRange? oxigenoDisuelto;
+  final SensorSettingRange? potencialHidrogeno;
+  final SensorSettingRange? tempAgua;
+  final SensorSettingRange? tempMedio;
+
+  // final String? co2;
+
+  SensoresRangeSettingsEntity({
+    String? id,
+    SensorSettingRange? conductividadElectrica,
+    SensorSettingRange? humedad,
+    SensorSettingRange? lux,
+    SensorSettingRange? oxigenoDisuelto,
+    SensorSettingRange? potencialHidrogeno,
+    SensorSettingRange? tempAgua,
+    SensorSettingRange? tempMedio,
+  }):   this.id = id?? Uuid().v4(),
+        this.conductividadElectrica = conductividadElectrica,
+        this.humedad = humedad,
+        this.lux = lux,
+        this.oxigenoDisuelto = oxigenoDisuelto,
+        this.potencialHidrogeno = potencialHidrogeno,
+        this.tempAgua = tempAgua,
+        this.tempMedio = tempMedio;
+
+
+
+  static SensoresRangeSettingsEntity empty = SensoresRangeSettingsEntity(id: '');
+  bool get isEmpty => this!= SensoresRangeSettingsEntity.empty;
+  bool get isNotEmpty => this != SensoresRangeSettingsEntity.empty;
+
+  Map<String, Object?> toJson() {
+    return {
+      'id':this.id,
+      'conductividadElectrica': this.conductividadElectrica,
+      'humedad': this.humedad,
+      'lux' : this.lux,
+      'oxigenoDisuelto': this.oxigenoDisuelto,
+      'potencialHidrogeno': this.potencialHidrogeno,
+      'tempAgua': this.tempAgua,
+      'tempMedio': this.tempMedio,
+    };
+  }
+
+  @override
+  // TODO: implement props
+  List<Object?> get props => [id, conductividadElectrica, humedad, lux, oxigenoDisuelto, potencialHidrogeno, tempAgua, tempMedio];
+
+
+  @override
+  String toString() {
+    return 'SensoresRangeSettingsEntity { id: $id, conductividadElectrica: $conductividadElectrica, humedad: $humedad, lux: $lux, oxigenoDisuelto: $oxigenoDisuelto,'
+        'potencialHidrogeno: $potencialHidrogeno, tempAgua:$tempAgua, tempMedio:$tempMedio }';
+  }
+
+
+  static SensoresRangeSettingsEntity fromJson(Map<String, Object> json) {
+    return SensoresRangeSettingsEntity(
+      id: json['id'] as String,
+      conductividadElectrica: json['conductividadElectrica'] as SensorSettingRange,
+      humedad: json['humedad'] as SensorSettingRange,
+      lux: json['lux'] as SensorSettingRange,
+      oxigenoDisuelto: json['oxigenoDisuelto'] as SensorSettingRange,
+      potencialHidrogeno: json['potencialHidrogeno'] as SensorSettingRange,
+      tempAgua: json['tempAgua'] as SensorSettingRange,
+      tempMedio: json['tempMedio'] as SensorSettingRange,
+
+    );
+  }
+
+  static SensoresRangeSettingsEntity fromSnapshot(DocumentSnapshot snap){
+    final data = snap.data() as Map;
+
+    if(data == null){
+
+      return  throw Exception();
+    }
+    else{
+      return SensoresRangeSettingsEntity(
+        id: data['id'] ,
+        conductividadElectrica: (SensorSettingRange.fromJson(data['conductividadElectrica'])),
+
+        humedad: (SensorSettingRange.fromJson(data['humedad'])),
+        lux: (SensorSettingRange.fromJson(data['lux'])),
+        oxigenoDisuelto: (SensorSettingRange.fromJson(data['oxigenoDisuelto'])),
+        potencialHidrogeno: (SensorSettingRange.fromJson(data['potencialHidrogeno'])),
+        tempAgua: (SensorSettingRange.fromJson(data['tempAgua'])),
+        tempMedio: (SensorSettingRange.fromJson(data['tempMedio'])),
+      );
+    }
+
+  }
+  Map<String, Object?> toDocument() {
+    return {
+      'id': id,
+      'conductividadElectrica': conductividadElectrica,
+      'humedad': humedad,
+      'lux': lux,
+      'oxigenoDisuelto': oxigenoDisuelto,
+      'potencialHidrogeno': potencialHidrogeno,
+      'tempAgua': tempAgua,
+      'tempMedio': tempMedio,
+    };
+  }
+
+  Map<String, Object?> toFBDocument() {
+    print(conductividadElectrica!.toDocument());
+    print(conductividadElectrica.toString());
+    print(conductividadElectrica!.toJson());
+
+    return {
+      'id': id,
+      'conductividadElectrica': conductividadElectrica!.toDocument(),
+      'humedad': humedad!.toDocument(),
+      'lux': lux!.toDocument(),
+      'oxigenoDisuelto': oxigenoDisuelto!.toDocument(),
+      'potencialHidrogeno': potencialHidrogeno!.toDocument(),
+      'tempAgua': tempAgua!.toDocument(),
+      'tempMedio': tempMedio!.toDocument(),
+    };
+  }
+  @override
+  // TODO: implement stringify
+  bool? get stringify => throw UnimplementedError();
+
+}
