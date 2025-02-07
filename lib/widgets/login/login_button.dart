@@ -26,7 +26,7 @@ class LoginButton extends StatelessWidget {
           onPressed: state.isValid
               ? () => context.read<LoginBloc>().add(const LoginSubmitted())
               : null,
-          child: const Text('Iniciar Sesión', style: TextStyle(color: Colors.white, fontWeight:  FontWeight.bold),),
+          child: const Text('Iniciar Sesiónnnn', style: TextStyle(color: Colors.white, fontWeight:  FontWeight.bold),),
         );
       },
     );

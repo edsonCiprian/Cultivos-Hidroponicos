@@ -52,10 +52,12 @@ class SensoresRangeSettingsEntity extends GenericEntity{
   final SensorSettingRange? lux;
   final SensorSettingRange? oxigenoDisuelto;
   final SensorSettingRange? potencialHidrogeno;
-  final SensorSettingRange? tempAgua;
-  final SensorSettingRange? tempMedio;
-
-  // final String? co2;
+  final SensorSettingRange? tempAgua; //invernadero
+  //final SensorSettingRange? tempMedio;
+  final int? periodoEspera;
+  final int? tiempoRecirculacionPrincipal;
+  final int? tiempoRecirculacionMezcla;
+  final Timestamp? timestamp;
 
   SensoresRangeSettingsEntity({
     String? id,
@@ -65,17 +67,22 @@ class SensoresRangeSettingsEntity extends GenericEntity{
     SensorSettingRange? oxigenoDisuelto,
     SensorSettingRange? potencialHidrogeno,
     SensorSettingRange? tempAgua,
-    SensorSettingRange? tempMedio,
-  }):   this.id = id?? Uuid().v4(),
-        this.conductividadElectrica = conductividadElectrica,
-        this.humedad = humedad,
-        this.lux = lux,
-        this.oxigenoDisuelto = oxigenoDisuelto,
-        this.potencialHidrogeno = potencialHidrogeno,
-        this.tempAgua = tempAgua,
-        this.tempMedio = tempMedio;
-
-
+    int? periodoEspera,
+    int? tiempoRecirculacionPrincipal,
+    int? tiempoRecirculacionMezcla,
+    Timestamp? timestamp,
+  }):
+      this.id = id?? Uuid().v4(),
+      this.conductividadElectrica = conductividadElectrica,
+      this.humedad = humedad,
+      this.lux = lux,
+      this.oxigenoDisuelto = oxigenoDisuelto,
+      this.potencialHidrogeno = potencialHidrogeno,
+      this.tempAgua = tempAgua,
+      this.periodoEspera = periodoEspera ?? 0,
+      this.tiempoRecirculacionPrincipal = tiempoRecirculacionPrincipal ?? 0,
+      this.tiempoRecirculacionMezcla = tiempoRecirculacionMezcla ?? 0,
+      this.timestamp = timestamp ?? Timestamp.now();
 
   static SensoresRangeSettingsEntity empty = SensoresRangeSettingsEntity(id: '');
   bool get isEmpty => this!= SensoresRangeSettingsEntity.empty;
@@ -90,19 +97,22 @@ class SensoresRangeSettingsEntity extends GenericEntity{
       'oxigenoDisuelto': this.oxigenoDisuelto,
       'potencialHidrogeno': this.potencialHidrogeno,
       'tempAgua': this.tempAgua,
-      'tempMedio': this.tempMedio,
+      'periodoEspera': this.periodoEspera,
+      'tiempoRecirculacionPrincipal': this.tiempoRecirculacionPrincipal,
+      'tiempoRecirculacionMezcla': this.tiempoRecirculacionMezcla,
+      'timestamp': this.timestamp,
     };
   }
 
   @override
   // TODO: implement props
-  List<Object?> get props => [id, conductividadElectrica, humedad, lux, oxigenoDisuelto, potencialHidrogeno, tempAgua, tempMedio];
+  List<Object?> get props => [id, conductividadElectrica, humedad, lux, oxigenoDisuelto, potencialHidrogeno, tempAgua, periodoEspera, tiempoRecirculacionPrincipal, tiempoRecirculacionMezcla, timestamp];
 
 
   @override
   String toString() {
     return 'SensoresRangeSettingsEntity { id: $id, conductividadElectrica: $conductividadElectrica, humedad: $humedad, lux: $lux, oxigenoDisuelto: $oxigenoDisuelto,'
-        'potencialHidrogeno: $potencialHidrogeno, tempAgua:$tempAgua, tempMedio:$tempMedio }';
+        'potencialHidrogeno: $potencialHidrogeno, tempAgua:$tempAgua, periodoEspera: $periodoEspera, tiempoRecirculacionPrincipal: $tiempoRecirculacionPrincipal,tiempoRecirculacionMezcla: $tiempoRecirculacionMezcla, timestamp: $timestamp }';
   }
 
 
@@ -115,8 +125,10 @@ class SensoresRangeSettingsEntity extends GenericEntity{
       oxigenoDisuelto: json['oxigenoDisuelto'] as SensorSettingRange,
       potencialHidrogeno: json['potencialHidrogeno'] as SensorSettingRange,
       tempAgua: json['tempAgua'] as SensorSettingRange,
-      tempMedio: json['tempMedio'] as SensorSettingRange,
-
+      periodoEspera: json['periodoEspera'] as int,
+      tiempoRecirculacionPrincipal: json['tiempoRecirculacionPrincipal'] as int,
+      tiempoRecirculacionMezcla: json['tiempoRecirculacionMezcla'] as int,
+      timestamp: json['timestamp'] as Timestamp,
     );
   }
 
@@ -137,7 +149,10 @@ class SensoresRangeSettingsEntity extends GenericEntity{
         oxigenoDisuelto: (SensorSettingRange.fromJson(data['oxigenoDisuelto'])),
         potencialHidrogeno: (SensorSettingRange.fromJson(data['potencialHidrogeno'])),
         tempAgua: (SensorSettingRange.fromJson(data['tempAgua'])),
-        tempMedio: (SensorSettingRange.fromJson(data['tempMedio'])),
+        periodoEspera: data['periodoEspera'] as int,
+        tiempoRecirculacionPrincipal: data['tiempoRecirculacionPrincipal'] as int,
+        tiempoRecirculacionMezcla: data['tiempoRecirculacionMezcla'] as int,
+        timestamp: data['timestamp'] as Timestamp,
       );
     }
 
@@ -151,7 +166,10 @@ class SensoresRangeSettingsEntity extends GenericEntity{
       'oxigenoDisuelto': oxigenoDisuelto,
       'potencialHidrogeno': potencialHidrogeno,
       'tempAgua': tempAgua,
-      'tempMedio': tempMedio,
+      'periodoEspera': periodoEspera,
+      'tiempoRecirculacionPrincipal': tiempoRecirculacionPrincipal,
+      'tiempoRecirculacionMezcla': tiempoRecirculacionMezcla,
+      'timestamp': timestamp,
     };
   }
 
@@ -168,7 +186,10 @@ class SensoresRangeSettingsEntity extends GenericEntity{
       'oxigenoDisuelto': oxigenoDisuelto!.toDocument(),
       'potencialHidrogeno': potencialHidrogeno!.toDocument(),
       'tempAgua': tempAgua!.toDocument(),
-      'tempMedio': tempMedio!.toDocument(),
+      'periodoEspera': periodoEspera.toString(),
+      'tiempoRecirculacionPrincipal': tiempoRecirculacionPrincipal.toString(),
+      'tiempoRecirculacionMezcla': tiempoRecirculacionMezcla.toString(),
+      'timestamp': timestamp,
     };
   }
   @override

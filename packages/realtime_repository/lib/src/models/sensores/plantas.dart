@@ -6,6 +6,7 @@ class Plantas extends SensoresInvernadero{
   final double potencialHidrogeno;
   final double oxigenoDisuelto;
   final double conductividadElectrica;
+  final bool estadoPlanta;
 
   Plantas({
     String? id,
@@ -13,16 +14,21 @@ class Plantas extends SensoresInvernadero{
     double? potencialHidrogeno,
     double? oxigenoDisuelto,
     double? conductividadElectrica,
+    bool? estadoPlanta, // true: valores correctos/false:valores a corregir
     }):
       this.potencialHidrogeno = potencialHidrogeno ?? 0,
       this.oxigenoDisuelto = oxigenoDisuelto ?? 0,
       this.conductividadElectrica = conductividadElectrica ?? 0,
+      this.estadoPlanta = estadoPlanta ?? true,
       super(id, temperatura);
 
   @override
   Plantas copyWith({
-    double? temperatura, double? potencialHidrogeno,
-    double? oxigenoDisuelto, double?conductividadElectrica,
+    double? temperatura,
+    double? potencialHidrogeno,
+    double? oxigenoDisuelto,
+    double?conductividadElectrica,
+    bool? estadoPlanta,
   }) {
     return Plantas(
       id: id,
@@ -30,6 +36,7 @@ class Plantas extends SensoresInvernadero{
       potencialHidrogeno: potencialHidrogeno ?? this.potencialHidrogeno,
       oxigenoDisuelto: oxigenoDisuelto ?? this.oxigenoDisuelto,
       conductividadElectrica: conductividadElectrica ?? this.conductividadElectrica,
+      estadoPlanta: estadoPlanta ?? this.estadoPlanta,
     );
   }
 
@@ -39,7 +46,8 @@ class Plantas extends SensoresInvernadero{
    return temperatura.hashCode^
           potencialHidrogeno.hashCode^
           oxigenoDisuelto.hashCode^
-          conductividadElectrica.hashCode;
+          conductividadElectrica.hashCode^
+          estadoPlanta.hashCode;
   }
 
   @override
@@ -50,12 +58,13 @@ class Plantas extends SensoresInvernadero{
       temperatura == other.temperatura &&
       potencialHidrogeno == other.potencialHidrogeno &&
       oxigenoDisuelto == other.oxigenoDisuelto &&
-      conductividadElectrica == other.conductividadElectrica;
+      conductividadElectrica == other.conductividadElectrica &&
+      estadoPlanta == other.estadoPlanta;
   }
 
   @override
   String toString() {
-    return 'Plantas{ id: $id, temperatura: $temperatura, potencialHidrogeno: $potencialHidrogeno, oxigenoDisuelto: $oxigenoDisuelto, conductividadElectrica: $conductividadElectrica }';
+    return 'Plantas{ id: $id, temperatura: $temperatura, potencialHidrogeno: $potencialHidrogeno, oxigenoDisuelto: $oxigenoDisuelto, conductividadElectrica: $conductividadElectrica , estadoPlanta: $estadoPlanta }';
   }
 
   @override
@@ -67,6 +76,7 @@ class Plantas extends SensoresInvernadero{
       potencialHidrogeno: potencialHidrogeno,
       oxigenoDisuelto: oxigenoDisuelto,
       conductividadElectrica: conductividadElectrica,
+      estadoPlanta: estadoPlanta,
     );
   }
   
@@ -77,7 +87,8 @@ class Plantas extends SensoresInvernadero{
         temperatura: entity.temperatura,
         potencialHidrogeno: entity.potencialHidrogeno,
         oxigenoDisuelto: entity.oxigenoDisuelto,
-        conductividadElectrica: entity.conductividadElectrica
+        conductividadElectrica: entity.conductividadElectrica,
+        estadoPlanta: entity.estadoPlanta
     );
   }
 

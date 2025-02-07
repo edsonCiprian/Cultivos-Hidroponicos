@@ -8,16 +8,26 @@ class TanqueEntity extends SensoresEntity{
   //Atributos
   final double? potencialHidrogeno;
   final double? conductividadElectrica;
-
+  final double? nivelAgua;
+  final bool? estadoTanque; //si los valores del tanque estan bien o no
+  final Timestamp? timestamp;
 
   TanqueEntity({
     String? id,
     double? temperatura,
     double? potencialHidrogeno,
     double? conductividadElectrica,
-  }): this.potencialHidrogeno = potencialHidrogeno ?? 0,
-      this.conductividadElectrica = conductividadElectrica ?? 0,
-      super(id: id,temperatura: temperatura);
+    double? nivelAgua,
+    bool? estadoTanque,
+    Timestamp? timestamp,
+
+  }):
+    this.potencialHidrogeno = potencialHidrogeno ?? 0,
+    this.conductividadElectrica = conductividadElectrica ?? 0,
+    this.nivelAgua = nivelAgua ?? 0,
+    this.estadoTanque = estadoTanque ?? false,
+    this.timestamp = timestamp ?? Timestamp.now(),
+    super(id: id,temperatura: temperatura);
 
   static TanqueEntity empty = TanqueEntity(id: '');
   bool get isEmpty => this!= TanqueEntity.empty;
@@ -29,20 +39,20 @@ class TanqueEntity extends SensoresEntity{
       'temperatura': this.temperatura,
       'potencialHidrogeno': this.potencialHidrogeno,
       'conductividadElectrica': this.conductividadElectrica,
+      'nivelAgua': this.nivelAgua,
+      'estadoTanque': this.estadoTanque,
+      'timestamp': this.timestamp,
     };
   }
 
   @override
   // TODO: implement props
-  List<Object?> get props => [id, temperatura, potencialHidrogeno, conductividadElectrica];
-
-
-
+  List<Object?> get props => [id, temperatura, potencialHidrogeno, conductividadElectrica, nivelAgua, estadoTanque, timestamp];
 
   @override
   String toString() {
     return 'TanqueEntity { id: $id, temperatura: $temperatura,potencialHidrogeno: $potencialHidrogeno, '
-        ' conductividadElectrica: $conductividadElectrica }';
+        ' conductividadElectrica: $conductividadElectrica, nivelAgua: $nivelAgua, estadoTanque: $estadoTanque, timestamp: $timestamp }';
   }
 
   static TanqueEntity fromJson(Map<String, Object> json) {
@@ -51,6 +61,9 @@ class TanqueEntity extends SensoresEntity{
       temperatura: json['temperatura'] as double,
       potencialHidrogeno: json['potencialHidrogeno'] as double,
       conductividadElectrica: json['conductividadElectrica'] as double,
+      nivelAgua: json['nivelAgua'] as double,
+      estadoTanque: json['estadoTanque'] as bool,
+      timestamp: json['timestamp'] as Timestamp,
     );
   }
 
@@ -65,17 +78,25 @@ class TanqueEntity extends SensoresEntity{
         temperatura: double.parse(data['temperatura'].toString()),
         potencialHidrogeno: double.parse(data['potencialHidrogeno'].toString()),
         conductividadElectrica: double.parse(data['conductividadElectrica'].toString()),
+        nivelAgua: double.parse(data['nivelAgua'].toString()),
+        estadoTanque: data['estadoTanque'] as bool,
+        timestamp: data['timestamp'] as Timestamp,
       );
     }
   }
+
   Map<String, Object?> toDocument() {
     return {
       'id': id,
       'temperatura': temperatura,
       'potencialHidrogeno': potencialHidrogeno,
       'conductividadElectrica': conductividadElectrica,
+      'nivelAgua': nivelAgua,
+      'estadoTanque': estadoTanque,
+      'timestamp': timestamp,
     };
   }
+
   @override
   // TODO: implement stringify
   bool? get stringify => throw UnimplementedError();
