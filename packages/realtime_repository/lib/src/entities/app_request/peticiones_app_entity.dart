@@ -24,7 +24,7 @@ class PeticionesAppEntity extends GenericEntity{
       this.timestamp = timestamp ?? Timestamp.now();
 
   static PeticionesAppEntity empty = PeticionesAppEntity(id: '');
-  bool get isEmpty => this != PeticionesAppEntity.empty;
+  bool get isEmpty => this == PeticionesAppEntity.empty;
   bool get isNotEmpty => this != PeticionesAppEntity.empty;
 
   Map<String, Object?> toJson() {

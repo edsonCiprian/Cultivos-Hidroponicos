@@ -38,9 +38,7 @@ class EstadoActuadoresEntity extends GenericEntity {
         this.timestamp = timestamp ?? Timestamp.now();
 
   static EstadoActuadoresEntity empty = EstadoActuadoresEntity(id: '');
-
-  bool get isEmpty => this != EstadoActuadoresEntity.empty;
-
+  bool get isEmpty => this == EstadoActuadoresEntity.empty;
   bool get isNotEmpty => this == EstadoActuadoresEntity.empty;
 
   Map<String, Object?> toJson() {

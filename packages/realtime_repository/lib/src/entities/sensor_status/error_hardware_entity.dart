@@ -16,7 +16,7 @@ class ErrorHardwareEntity extends GerminadorEntity{
       this.timestamp = timestamp ?? Timestamp.now();
 
   static ErrorHardwareEntity empty = ErrorHardwareEntity(id: '');
-  bool get isEmpty => this != ErrorHardwareEntity.empty;
+  bool get isEmpty => this == ErrorHardwareEntity.empty;
   bool get isNotEmpty => this != ErrorHardwareEntity.empty;
 
   Map<String, Object?> toJson() {

@@ -4,7 +4,7 @@ import 'package:realtime_repository/src/entities/entities.dart';
 class InvernaderoEntity extends GenericEntity{
   final String id;
   final String? temperatura;
-  final String? humendad;
+  final String? humedad;
   final String? dew;
   final String? rgb;
   final String? lux;
@@ -13,7 +13,7 @@ class InvernaderoEntity extends GenericEntity{
   InvernaderoEntity({
     String? id,
     String? temperatura,
-    String? humendad,
+    String? humedad,
     String? dew,
     String? rgb,
     String? lux,
@@ -21,21 +21,21 @@ class InvernaderoEntity extends GenericEntity{
   }):
     this.id = id ?? '',
     this.temperatura = temperatura ?? '',
-    this.humendad = humendad ?? '',
+    this.humedad = humedad ?? '',
     this.dew = dew ?? '',
     this.rgb = rgb ?? '',
     this.lux = lux ?? '',
     this.timestamp = timestamp ?? Timestamp.now();
 
   static InvernaderoEntity empty = InvernaderoEntity(id: '');
-  bool get isEmpty => this != InvernaderoEntity.empty;
+  bool get isEmpty => this == InvernaderoEntity.empty;
   bool get isNotEmpty => this != InvernaderoEntity.empty;
 
   Map<String, Object?> toJson() {
     return {
       'id': this.id,
       'temperatura': this.temperatura,
-      'humendad': this.humendad,
+      'humedad': this.humedad,
       'dew': this.dew,
       'rgb': this.rgb,
       'lux': this.lux,
@@ -44,18 +44,18 @@ class InvernaderoEntity extends GenericEntity{
   }
 
   @override
-  List<Object?> get props => [id, temperatura, humendad, dew, rgb, lux, timestamp];
+  List<Object?> get props => [id, temperatura, humedad, dew, rgb, lux, timestamp];
 
   @override
   String toString(){
-    return 'InvernaderoEntity { id: $id, temperatura: $temperatura, humendad: $humendad, dew: $dew, rgb: $rgb, lux: $lux,timestamp: $timestamp }';
+    return 'InvernaderoEntity { id: $id, temperatura: $temperatura, humedad: $humedad, dew: $dew, rgb: $rgb, lux: $lux,timestamp: $timestamp }';
   }
 
   static InvernaderoEntity fromJson(Map<String, Object> json) {
     return InvernaderoEntity(
       id: json['id'] as String,
       temperatura: json['temperatura'] as String,
-      humendad: json['humendad'] as String,
+      humedad: json['humedad'] as String,
       dew: json['dew'] as String,
       rgb: json['rgb'] as String,
       lux: json['lux'] as String,
@@ -71,7 +71,7 @@ class InvernaderoEntity extends GenericEntity{
       return InvernaderoEntity(
         id: data['id'] as String,
         temperatura: data['temperatura'] as String,
-        humendad: data['humendad'] as String,
+        humedad: data['humedad'] as String,
         dew: data['dew'] as String,
         rgb: data['rgb'] as String,
         lux: data['lux'] as String,
@@ -84,7 +84,7 @@ class InvernaderoEntity extends GenericEntity{
     return {
       'id': id,
       'temperatura': temperatura,
-      'humendad': humendad,
+      'humedad': humedad,
       'dew': dew,
       'rgb': rgb,
       'lux': lux,

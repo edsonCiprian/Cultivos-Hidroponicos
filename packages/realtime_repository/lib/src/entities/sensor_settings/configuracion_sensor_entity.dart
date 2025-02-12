@@ -85,7 +85,7 @@ class SensoresRangeSettingsEntity extends GenericEntity{
       this.timestamp = timestamp ?? Timestamp.now();
 
   static SensoresRangeSettingsEntity empty = SensoresRangeSettingsEntity(id: '');
-  bool get isEmpty => this!= SensoresRangeSettingsEntity.empty;
+  bool get isEmpty => this == SensoresRangeSettingsEntity.empty;
   bool get isNotEmpty => this != SensoresRangeSettingsEntity.empty;
 
   Map<String, Object?> toJson() {

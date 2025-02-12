@@ -76,7 +76,7 @@ class NutrientSolutionEntity extends GenericEntity{
 
 
   static NutrientSolutionEntity empty = NutrientSolutionEntity(id: '');
-  bool get isEmpty => this!= NutrientSolutionEntity.empty;
+  bool get isEmpty => this == NutrientSolutionEntity.empty;
   bool get isNotEmpty => this != NutrientSolutionEntity.empty;
 
   Map<String, Object?> toJson() {
@@ -102,7 +102,6 @@ class NutrientSolutionEntity extends GenericEntity{
         'cantidadSolucionC: $cantidadSolucionC, timeStamp: $timeStamp }';
   }
 
-
   static NutrientSolutionEntity fromJson(Map<String, Object> json) {
     return NutrientSolutionEntity(
       id: json['id'] as String,
@@ -112,7 +111,6 @@ class NutrientSolutionEntity extends GenericEntity{
       cantidadSolucionB: json['cantidadSolucionB'] as double,
       cantidadSolucionC: json['cantidadSolucionC'] as double,
       timeStamp:  json['timeStamp'] as Timestamp,
-
     );
   }
 
@@ -131,11 +129,10 @@ class NutrientSolutionEntity extends GenericEntity{
         cantidadSolucionB: (double.parse(data['cantidadSolucionB'].toString())),
         cantidadSolucionC: (double.parse(data['cantidadSolucionC'].toString())),
         timeStamp: data['timeStamp'] as Timestamp,
-
       );
     }
-
   }
+
   Map<String, Object?> toDocument() {
     return {
       'id': id,

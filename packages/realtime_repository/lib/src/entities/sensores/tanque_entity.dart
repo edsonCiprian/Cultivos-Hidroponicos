@@ -30,7 +30,7 @@ class TanqueEntity extends SensoresEntity{
     super(id: id,temperatura: temperatura);
 
   static TanqueEntity empty = TanqueEntity(id: '');
-  bool get isEmpty => this!= TanqueEntity.empty;
+  bool get isEmpty => this == TanqueEntity.empty;
   bool get isNotEmpty => this != TanqueEntity.empty;
 
   Map<String, Object?> toJson() {

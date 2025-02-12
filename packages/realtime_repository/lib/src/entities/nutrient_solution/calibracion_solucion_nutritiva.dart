@@ -43,7 +43,7 @@ class CalibracionSolucionNutritivaEntity extends GenericEntity{
       this.timestamp = timestamp ?? Timestamp.now();
 
   static CalibracionSolucionNutritivaEntity empty = CalibracionSolucionNutritivaEntity(id: '');
-  bool get isEmpty => this != CalibracionSolucionNutritivaEntity.empty;
+  bool get isEmpty => this == CalibracionSolucionNutritivaEntity.empty;
   bool get isNotEmpty => this == CalibracionSolucionNutritivaEntity.empty;
 
   Map<String, Object?> toJson() {

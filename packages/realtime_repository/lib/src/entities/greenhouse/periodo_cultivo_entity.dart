@@ -30,8 +30,8 @@ class PeriodoCultivoEntity extends GenericEntity{
   this.timestamp = timestamp ?? Timestamp.now();
 
   static PeriodoCultivoEntity empty = PeriodoCultivoEntity(id: '');
-  bool get isEmpty => this != PeriodoCultivoEntity.empty;
-  bool get isNotEmpty => this == PeriodoCultivoEntity.empty;
+  bool get isEmpty => this == PeriodoCultivoEntity.empty;
+  bool get isNotEmpty => this != PeriodoCultivoEntity.empty;
 
   Map<String, Object?> toJson() {
     return {

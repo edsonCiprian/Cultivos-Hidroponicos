@@ -6,7 +6,7 @@ import 'package:uuid/uuid.dart';
 class Invernadero extends GenericCollection{
   final String id;
   final String? temperatura;
-  final String? humendad;
+  final String? humedad;
   final String? dew;
   final String? rgb;
   final String? lux;
@@ -15,7 +15,7 @@ class Invernadero extends GenericCollection{
   Invernadero({
     String? id,
     String? temperatura,
-    String? humendad,
+    String? humedad,
     String? dew,
     String? rgb,
     String? lux,
@@ -23,7 +23,7 @@ class Invernadero extends GenericCollection{
   }):
       this.id = id ?? Uuid().v4(),
       this.temperatura = temperatura,
-      this.humendad = humendad,
+      this.humedad = humedad,
       this.dew = dew,
       this.rgb = rgb,
       this.lux = lux,
@@ -32,7 +32,7 @@ class Invernadero extends GenericCollection{
   Invernadero copyWith({
     String? id,
     String? temperatura,
-    String? humendad,
+    String? humedad,
     String? dew,
     String? rgb,
     String? lux,
@@ -41,7 +41,7 @@ class Invernadero extends GenericCollection{
     return Invernadero(
       id: id,
       temperatura: temperatura ?? this.temperatura,
-      humendad: humendad ?? this.humendad,
+      humedad: humedad ?? this.humedad,
       dew: dew ?? this.dew,
       rgb: rgb ?? this.rgb,
       lux: lux ?? this.lux,
@@ -51,7 +51,7 @@ class Invernadero extends GenericCollection{
 
   int get hashCode {
     return temperatura.hashCode ^
-    humendad.hashCode ^
+    humedad.hashCode ^
     dew.hashCode ^
     rgb.hashCode ^
     lux.hashCode ^
@@ -63,7 +63,7 @@ class Invernadero extends GenericCollection{
     return identical(this, other) || other is Invernadero &&
         runtimeType == other.runtimeType &&
         temperatura == other.temperatura &&
-        humendad == other.humendad &&
+        humedad == other.humedad &&
         dew == other.dew &&
         rgb == other.rgb &&
         lux == other.lux &&
@@ -71,11 +71,11 @@ class Invernadero extends GenericCollection{
   }
 
   @override
-  List<Object?> get props => [id, temperatura, humendad, dew, rgb, lux, timestamp];
+  List<Object?> get props => [id, temperatura, humedad, dew, rgb, lux, timestamp];
 
   @override
   String toString() {
-    return 'Invernadero { id: $id, temperatura: $temperatura, humendad: $humendad, dew: $dew, rgb: $rgb, lux: $lux, timestamp: $timestamp }';
+    return 'Invernadero { id: $id, temperatura: $temperatura, humedad: $humedad, dew: $dew, rgb: $rgb, lux: $lux, timestamp: $timestamp }';
   }
 
   @override
@@ -83,7 +83,7 @@ class Invernadero extends GenericCollection{
     return InvernaderoEntity(
         id: id,
         temperatura: temperatura,
-        humendad: humendad,
+        humedad: humedad,
         dew: dew,
         rgb: rgb,
         lux: lux,
