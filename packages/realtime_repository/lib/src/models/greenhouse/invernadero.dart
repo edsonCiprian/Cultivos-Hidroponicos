@@ -9,6 +9,7 @@ class Invernadero extends GenericCollection{
   final String? humendad;
   final String? dew;
   final String? rgb;
+  final String? lux;
   final Timestamp? timestamp;
 
   Invernadero({
@@ -17,6 +18,7 @@ class Invernadero extends GenericCollection{
     String? humendad,
     String? dew,
     String? rgb,
+    String? lux,
     Timestamp? timestamp,
   }):
       this.id = id ?? Uuid().v4(),
@@ -24,6 +26,7 @@ class Invernadero extends GenericCollection{
       this.humendad = humendad,
       this.dew = dew,
       this.rgb = rgb,
+      this.lux = lux,
   this.timestamp = timestamp ?? Timestamp.now();
 
   Invernadero copyWith({
@@ -32,6 +35,7 @@ class Invernadero extends GenericCollection{
     String? humendad,
     String? dew,
     String? rgb,
+    String? lux,
   Timestamp? timestamp,
   }){
     return Invernadero(
@@ -40,6 +44,7 @@ class Invernadero extends GenericCollection{
       humendad: humendad ?? this.humendad,
       dew: dew ?? this.dew,
       rgb: rgb ?? this.rgb,
+      lux: lux ?? this.lux,
       timestamp: timestamp ?? this.timestamp
     );
   }
@@ -49,15 +54,28 @@ class Invernadero extends GenericCollection{
     humendad.hashCode ^
     dew.hashCode ^
     rgb.hashCode ^
+    lux.hashCode ^
     timestamp.hashCode;
   }
 
   @override
-  List<Object?> get props => [id, temperatura, humendad, dew, rgb, timestamp];
+  bool operator ==(Object other){
+    return identical(this, other) || other is Invernadero &&
+        runtimeType == other.runtimeType &&
+        temperatura == other.temperatura &&
+        humendad == other.humendad &&
+        dew == other.dew &&
+        rgb == other.rgb &&
+        lux == other.lux &&
+        timestamp == other.timestamp;
+  }
+
+  @override
+  List<Object?> get props => [id, temperatura, humendad, dew, rgb, lux, timestamp];
 
   @override
   String toString() {
-    return 'Invernadero { id: $id, temperatura: $temperatura, humendad: $humendad, dew: $dew, rgb: $rgb, timestamp: $timestamp }';
+    return 'Invernadero { id: $id, temperatura: $temperatura, humendad: $humendad, dew: $dew, rgb: $rgb, lux: $lux, timestamp: $timestamp }';
   }
 
   @override
@@ -68,6 +86,7 @@ class Invernadero extends GenericCollection{
         humendad: humendad,
         dew: dew,
         rgb: rgb,
+        lux: lux,
         timestamp: timestamp
     );
   }

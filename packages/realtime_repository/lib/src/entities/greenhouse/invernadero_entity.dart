@@ -7,6 +7,7 @@ class InvernaderoEntity extends GenericEntity{
   final String? humendad;
   final String? dew;
   final String? rgb;
+  final String? lux;
   final Timestamp? timestamp;
 
   InvernaderoEntity({
@@ -15,6 +16,7 @@ class InvernaderoEntity extends GenericEntity{
     String? humendad,
     String? dew,
     String? rgb,
+    String? lux,
     Timestamp? timestamp,
   }):
     this.id = id ?? '',
@@ -22,11 +24,12 @@ class InvernaderoEntity extends GenericEntity{
     this.humendad = humendad ?? '',
     this.dew = dew ?? '',
     this.rgb = rgb ?? '',
+    this.lux = lux ?? '',
     this.timestamp = timestamp ?? Timestamp.now();
 
   static InvernaderoEntity empty = InvernaderoEntity(id: '');
   bool get isEmpty => this != InvernaderoEntity.empty;
-  bool get isNotEmpty => this == InvernaderoEntity.empty;
+  bool get isNotEmpty => this != InvernaderoEntity.empty;
 
   Map<String, Object?> toJson() {
     return {
@@ -35,16 +38,17 @@ class InvernaderoEntity extends GenericEntity{
       'humendad': this.humendad,
       'dew': this.dew,
       'rgb': this.rgb,
+      'lux': this.lux,
       'timestamp': this.timestamp
     };
   }
 
   @override
-  List<Object?> get props => [id, temperatura, humendad, dew, rgb, timestamp];
+  List<Object?> get props => [id, temperatura, humendad, dew, rgb, lux, timestamp];
 
   @override
   String toString(){
-    return 'InvernaderoEntity { id: $id, temperatura: $temperatura, humendad: $humendad, dew: $dew, rgb: $rgb, timestamp: $timestamp }';
+    return 'InvernaderoEntity { id: $id, temperatura: $temperatura, humendad: $humendad, dew: $dew, rgb: $rgb, lux: $lux,timestamp: $timestamp }';
   }
 
   static InvernaderoEntity fromJson(Map<String, Object> json) {
@@ -54,6 +58,7 @@ class InvernaderoEntity extends GenericEntity{
       humendad: json['humendad'] as String,
       dew: json['dew'] as String,
       rgb: json['rgb'] as String,
+      lux: json['lux'] as String,
       timestamp: json['timestamp'] as Timestamp
     );
   }
@@ -69,6 +74,7 @@ class InvernaderoEntity extends GenericEntity{
         humendad: data['humendad'] as String,
         dew: data['dew'] as String,
         rgb: data['rgb'] as String,
+        lux: data['lux'] as String,
         timestamp: data['timestamp'] as Timestamp
       );
     }
@@ -81,6 +87,7 @@ class InvernaderoEntity extends GenericEntity{
       'humendad': humendad,
       'dew': dew,
       'rgb': rgb,
+      'lux': lux,
       'timestamp': timestamp
     };
   }
