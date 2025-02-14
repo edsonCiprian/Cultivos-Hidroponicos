@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 import 'package:realtime_repository/realtime_repository.dart';
 import 'package:uuid/uuid.dart';
 
-/*class NutrientSolutionCapacity extends Equatable{
+class NutrientSolutionCapacity extends Equatable{
   final double ? capacidad;
   final double ? solucionRestante;
 
@@ -43,7 +43,7 @@ import 'package:uuid/uuid.dart';
   List<Object?> get props => [capacidad, solucionRestante];
 
 
-}*/
+}
 
 class NutrientSolutionEntity extends GenericEntity{
   //Atributos

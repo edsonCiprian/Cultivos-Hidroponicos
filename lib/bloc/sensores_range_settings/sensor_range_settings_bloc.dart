@@ -88,8 +88,8 @@ SensoresRangeSettings _updateValues(String itemName, SensoresRangeSettings senso
       {return sensorRange.copyWith(potencialHidrogeno: values);}break;
     case "tempAgua":
       {return sensorRange.copyWith(tempAgua: values);}break;
-    case "tempMedio":
-      {return sensorRange.copyWith(tempMedio: values);}break;
+    /*case "tempMedio":
+      {return sensorRange.copyWith(tempMedio: values);}break;*/
 
     default: {return sensorRange;}break;
   }
