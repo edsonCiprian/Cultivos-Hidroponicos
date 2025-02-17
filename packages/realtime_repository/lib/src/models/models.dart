@@ -2,7 +2,7 @@ export 'sensores/sensores_models.dart';
 export 'sensores_status/sensores_status_models.dart';
 export 'sensor_settings/sensor_range_settings.dart';
 export 'generic_collection.dart';
-export 'nutrient_solution/nutrient_solution.dart';
+export 'nutrient_solution/solucion_nutritiva.dart';
 export 'users/users.dart';
 export 'recipes/ingredients.dart';
 export 'recipes/recipes_model.dart';

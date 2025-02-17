@@ -18,8 +18,11 @@ class SensoresRangeSettings extends GenericCollection{
   final SensorSettingRange? oxigenoDisuelto;
   final SensorSettingRange? potencialHidrogeno;
   final SensorSettingRange? tempAgua;
-  final SensorSettingRange? tempMedio;
-
+  //final SensorSettingRange? tempMedio;
+  final int? periodoEspera;
+  final int? tiempoRecirculacionPrincipal;
+  final int? tiempoRecirculacionMezcla;
+  final Timestamp? timestamp;
   // final String? co2;
 
   SensoresRangeSettings({
@@ -30,16 +33,22 @@ class SensoresRangeSettings extends GenericCollection{
     SensorSettingRange? oxigenoDisuelto,
     SensorSettingRange? potencialHidrogeno,
     SensorSettingRange? tempAgua,
-    SensorSettingRange? tempMedio,
-  }):   this.id = id?? Uuid().v4(),
-        this.conductividadElectrica = conductividadElectrica,
-        this.humedad = humedad,
-        this.lux = lux,
-        this.oxigenoDisuelto = oxigenoDisuelto,
-        this.potencialHidrogeno = potencialHidrogeno,
-        this.tempAgua = tempAgua,
-        this.tempMedio = tempMedio;
-
+    int? periodoEspera,
+    int? tiempoRecirculacionPrincipal,
+    int? tiempoRecirculacionMezcla,
+    Timestamp? timestamp,
+  }):
+      this.id = id?? Uuid().v4(),
+      this.conductividadElectrica = conductividadElectrica,
+      this.humedad = humedad,
+      this.lux = lux,
+      this.oxigenoDisuelto = oxigenoDisuelto,
+      this.potencialHidrogeno = potencialHidrogeno,
+      this.tempAgua = tempAgua,
+      this.periodoEspera = periodoEspera ?? 0,
+      this.tiempoRecirculacionPrincipal = tiempoRecirculacionPrincipal ?? 0,
+      this.tiempoRecirculacionMezcla = tiempoRecirculacionMezcla ?? 0,
+      this.timestamp = timestamp ?? Timestamp.now();
 
   SensoresRangeSettings copyWith({
     String? id,
@@ -49,7 +58,10 @@ class SensoresRangeSettings extends GenericCollection{
     SensorSettingRange? oxigenoDisuelto,
     SensorSettingRange? potencialHidrogeno,
     SensorSettingRange? tempAgua,
-    SensorSettingRange? tempMedio,
+    int? periodoEspera,
+    int? tiempoRecirculacionPrincipal,
+    int? tiempoRecirculacionMezcla,
+    Timestamp? timestamp,
   }){
     return SensoresRangeSettings(
       id: id,
@@ -59,7 +71,10 @@ class SensoresRangeSettings extends GenericCollection{
       oxigenoDisuelto: oxigenoDisuelto?? this.oxigenoDisuelto,
       potencialHidrogeno: potencialHidrogeno?? this.potencialHidrogeno,
       tempAgua: tempAgua?? this.tempAgua,
-      tempMedio: tempMedio?? this.tempMedio
+      periodoEspera: periodoEspera?? this.periodoEspera,
+      tiempoRecirculacionPrincipal: tiempoRecirculacionPrincipal?? this.tiempoRecirculacionPrincipal,
+      tiempoRecirculacionMezcla: tiempoRecirculacionMezcla?? this.tiempoRecirculacionMezcla,
+      timestamp: timestamp?? this.timestamp,
     );
   }
 
@@ -70,7 +85,10 @@ class SensoresRangeSettings extends GenericCollection{
     oxigenoDisuelto.hashCode^
     potencialHidrogeno.hashCode^
     tempAgua.hashCode^
-    tempMedio.hashCode;
+    periodoEspera.hashCode^
+    tiempoRecirculacionPrincipal.hashCode^
+    tiempoRecirculacionMezcla.hashCode^
+    timestamp.hashCode;
   }
 
   @override
@@ -78,25 +96,28 @@ class SensoresRangeSettings extends GenericCollection{
     // TODO: implement ==
     return identical(this, other)||
         other is SensoresRangeSettings &&
-            runtimeType == other.runtimeType &&
-            conductividadElectrica == other.conductividadElectrica &&
-            humedad == other.humedad &&
-            lux == other.lux &&
-            oxigenoDisuelto == other.oxigenoDisuelto &&
-            potencialHidrogeno == other.potencialHidrogeno &&
-            tempAgua == other.tempAgua &&
-            tempMedio == other.tempMedio;
+          runtimeType == other.runtimeType &&
+          conductividadElectrica == other.conductividadElectrica &&
+          humedad == other.humedad &&
+          lux == other.lux &&
+          oxigenoDisuelto == other.oxigenoDisuelto &&
+          potencialHidrogeno == other.potencialHidrogeno &&
+          tempAgua == other.tempAgua &&
+          periodoEspera == other.periodoEspera &&
+          tiempoRecirculacionPrincipal == other.tiempoRecirculacionPrincipal &&
+          tiempoRecirculacionMezcla == other.tiempoRecirculacionMezcla &&
+          timestamp == other.timestamp;
   }
 
   @override
   // TODO: implement props
-  List<Object?> get props => [id, conductividadElectrica, humedad, lux, oxigenoDisuelto, potencialHidrogeno, tempAgua, tempMedio];
+  List<Object?> get props => [id, conductividadElectrica, humedad, lux, oxigenoDisuelto, potencialHidrogeno, tempAgua, periodoEspera, tiempoRecirculacionPrincipal, tiempoRecirculacionMezcla, timestamp];
 
 
   @override
   String toString() {
     return 'SensoresRangeSettings { id: $id, conductividadElectrica: $conductividadElectrica, humedad: $humedad, lux: $lux, oxigenoDisuelto: $oxigenoDisuelto,'
-        'potencialHidrogeno: $potencialHidrogeno, tempAgua:$tempAgua, tempMedio:$tempMedio }';
+        'potencialHidrogeno: $potencialHidrogeno, tempAgua:$tempAgua, periodoEspera: $periodoEspera, tiempoRecirculacionPrincipal: $tiempoRecirculacionPrincipal,tiempoRecirculacionMezcla: $tiempoRecirculacionMezcla, timestamp: $timestamp }';
   }
 
   @override
@@ -109,7 +130,10 @@ class SensoresRangeSettings extends GenericCollection{
       oxigenoDisuelto: oxigenoDisuelto,
       potencialHidrogeno: potencialHidrogeno,
       tempAgua: tempAgua,
-      tempMedio: tempMedio,
+      periodoEspera: periodoEspera,
+      tiempoRecirculacionPrincipal: tiempoRecirculacionPrincipal,
+      tiempoRecirculacionMezcla: tiempoRecirculacionMezcla,
+      timestamp: timestamp,
     );
   }
   static SensoresRangeSettings fromEntity(SensoresRangeSettingsEntity entity){
@@ -122,8 +146,10 @@ class SensoresRangeSettings extends GenericCollection{
       oxigenoDisuelto: entity.oxigenoDisuelto,
       potencialHidrogeno: entity.potencialHidrogeno,
       tempAgua: entity.tempAgua,
-      tempMedio: entity.tempMedio,
+      periodoEspera: entity.periodoEspera,
+      tiempoRecirculacionPrincipal: entity.tiempoRecirculacionPrincipal,
+      tiempoRecirculacionMezcla: entity.tiempoRecirculacionMezcla,
+      timestamp: entity.timestamp,
     );
   }
-
 }

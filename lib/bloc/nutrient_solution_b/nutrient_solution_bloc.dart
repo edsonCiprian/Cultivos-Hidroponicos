@@ -33,10 +33,12 @@ class NutrientSolutionBloc extends Bloc<NutrientSolutionEvent, NutrientSolutionS
     print("Impresion de la collection");
     print(state.nutrientSolution.toString());
     NutrientSolutionCollection aux = state.nutrientSolution as NutrientSolutionCollection;
+    /* CAMBIOS EN LA VARIABLE
     NutrientSolutionCapacity changes = NutrientSolutionCapacity(
         capacidad: double.parse(state.capacity.value),
         solucionRestante: double.parse(event.residualSolution),
-    );
+    );*/
+    double changes = double.parse(state.capacity.value);
     emit(await state.copyWith(nutrientSolution: await _updateValues(event.path, aux, changes)));
 
   }
@@ -56,19 +58,19 @@ class NutrientSolutionBloc extends Bloc<NutrientSolutionEvent, NutrientSolutionS
     }
   }
 }
-NutrientSolutionCollection _updateValues(String itemName, NutrientSolutionCollection nutrientSolutionCollection, NutrientSolutionCapacity values){
+NutrientSolutionCollection _updateValues(String itemName, NutrientSolutionCollection nutrientSolutionCollection, double values){
 
   switch(itemName){
     case "acidoCitrico":
-      {return nutrientSolutionCollection.copyWith(acidoCitrico: values,);}break;
+      {return nutrientSolutionCollection.copyWith(cantidadAcidoCitrico: values,);}break;
     case "acidoFosforico":
-      {return nutrientSolutionCollection.copyWith(acidoFosforico: values);}break;
+      {return nutrientSolutionCollection.copyWith(cantidadAcidoFosforico: values);}break;
     case "solucionA":
-      {return nutrientSolutionCollection.copyWith(solucionA: values);}break;
+      {return nutrientSolutionCollection.copyWith(cantidadSolucionA: values);}break;
     case "solucionB":
-      {return nutrientSolutionCollection.copyWith(solucionB: values);}break;
+      {return nutrientSolutionCollection.copyWith(cantidadSolucionB: values);}break;
     case "solucionC":
-      {return nutrientSolutionCollection.copyWith(solucionC: values);}break;
+      {return nutrientSolutionCollection.copyWith(cantidadSolucionC: values);}break;
 
     default: {return nutrientSolutionCollection;}break;
   }

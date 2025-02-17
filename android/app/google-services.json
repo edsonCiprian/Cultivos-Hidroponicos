@@ -1,153 +1,34 @@
 {
   "project_info": {
-    "project_number": "348953280960",
-    "firebase_url": "https://greeniot-960b3-default-rtdb.firebaseio.com",
-    "project_id": "greeniot-960b3",
-    "storage_bucket": "greeniot-960b3.appspot.com"
+    "project_number": "1068450810592",
+    "firebase_url": "https://greeniot-39637-default-rtdb.firebaseio.com",
+    "project_id": "greeniot-39637",
+    "storage_bucket": "greeniot-39637.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:348953280960:android:841a3a9969c05a7da94825",
-        "android_client_info": {
-          "package_name": "com.example.flutterfirebaselogin"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "348953280960-c63pp5ua3mmgvuc5ohf3hbn4odkd15vj.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.flutterfirebaselogin",
-            "certificate_hash": "6cf98a25db3b0bcfd52c57490753a42a91b3d6ab"
-          }
-        },
-        {
-          "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAUkOIJRMo2nRlwucavIZ7oDrotuRIvhjU"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:348953280960:android:84a4a1d0ac20695da94825",
+        "mobilesdk_app_id": "1:1068450810592:android:c5356721e0d3d30d451e85",
         "android_client_info": {
           "package_name": "com.example.hydro_app"
         }
       },
       "oauth_client": [
         {
-          "client_id": "348953280960-r0920gcu90fmeuhblb5490apuo9u8hbv.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.hydro_app",
-            "certificate_hash": "a4c00d353a13a2f6587a01bab1aadc19d22e2d9f"
-          }
-        },
-        {
-          "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
+          "client_id": "1068450810592-vlnlej55t4fe4gl69b3d57c04g8s7uo5.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAUkOIJRMo2nRlwucavIZ7oDrotuRIvhjU"
+          "current_key": "AIzaSyBvSd7LLaATTglOI3F611wiWPKYuAamHb4"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:348953280960:android:fa70904a85a7437aa94825",
-        "android_client_info": {
-          "package_name": "com.greeniotcusco.greeniot_cusco"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "348953280960-qjd0telj4i0sq3i23nruvl1ad7fubt55.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.greeniotcusco.greeniot_cusco",
-            "certificate_hash": "6cf98a25db3b0bcfd52c57490753a42a91b3d6ab"
-          }
-        },
-        {
-          "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAUkOIJRMo2nRlwucavIZ7oDrotuRIvhjU"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:348953280960:android:57405f91724729a3a94825",
-        "android_client_info": {
-          "package_name": "com.greeniotcusco.hydroponic_app"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "348953280960-vnh3n175v7lnk0muhnmg6n16imct262p.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.greeniotcusco.hydroponic_app",
-            "certificate_hash": "ab5f26aafe632b3237f06af5192b8042ad9b54db"
-          }
-        },
-        {
-          "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAUkOIJRMo2nRlwucavIZ7oDrotuRIvhjU"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "348953280960-jpu401p39fcisub78t8n4i73qe6mq5nd.apps.googleusercontent.com",
+              "client_id": "1068450810592-vlnlej55t4fe4gl69b3d57c04g8s7uo5.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

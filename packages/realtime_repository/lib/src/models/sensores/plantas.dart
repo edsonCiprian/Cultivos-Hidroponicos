@@ -1,11 +1,14 @@
 import 'package:realtime_repository/src/entities/entities.dart';
 import 'package:realtime_repository/src/models/models.dart';
 import 'package:uuid/uuid.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Plantas extends SensoresInvernadero{
-  final double potencialHidrogeno;
-  final double oxigenoDisuelto;
-  final double conductividadElectrica;
+  final double? potencialHidrogeno;
+  final double? oxigenoDisuelto;
+  final double? conductividadElectrica;
+  final bool? estadoPlanta;
+  final Timestamp? timestamp;
 
   Plantas({
     String? id,
@@ -13,16 +16,24 @@ class Plantas extends SensoresInvernadero{
     double? potencialHidrogeno,
     double? oxigenoDisuelto,
     double? conductividadElectrica,
+    bool? estadoPlanta, // true: valores correctos/false:valores a corregir
+    Timestamp? timestamp
     }):
       this.potencialHidrogeno = potencialHidrogeno ?? 0,
       this.oxigenoDisuelto = oxigenoDisuelto ?? 0,
       this.conductividadElectrica = conductividadElectrica ?? 0,
+      this.estadoPlanta = estadoPlanta ?? true,
+      this.timestamp = timestamp ?? Timestamp.now(),
       super(id, temperatura);
 
   @override
   Plantas copyWith({
-    double? temperatura, double? potencialHidrogeno,
-    double? oxigenoDisuelto, double?conductividadElectrica,
+    double? temperatura,
+    double? potencialHidrogeno,
+    double? oxigenoDisuelto,
+    double?conductividadElectrica,
+    bool? estadoPlanta,
+    Timestamp? timestamp
   }) {
     return Plantas(
       id: id,
@@ -30,6 +41,8 @@ class Plantas extends SensoresInvernadero{
       potencialHidrogeno: potencialHidrogeno ?? this.potencialHidrogeno,
       oxigenoDisuelto: oxigenoDisuelto ?? this.oxigenoDisuelto,
       conductividadElectrica: conductividadElectrica ?? this.conductividadElectrica,
+      estadoPlanta: estadoPlanta ?? this.estadoPlanta,
+      timestamp: timestamp ?? this.timestamp
     );
   }
 
@@ -39,7 +52,9 @@ class Plantas extends SensoresInvernadero{
    return temperatura.hashCode^
           potencialHidrogeno.hashCode^
           oxigenoDisuelto.hashCode^
-          conductividadElectrica.hashCode;
+          conductividadElectrica.hashCode^
+          estadoPlanta.hashCode^
+          timestamp.hashCode;
   }
 
   @override
@@ -50,12 +65,14 @@ class Plantas extends SensoresInvernadero{
       temperatura == other.temperatura &&
       potencialHidrogeno == other.potencialHidrogeno &&
       oxigenoDisuelto == other.oxigenoDisuelto &&
-      conductividadElectrica == other.conductividadElectrica;
+      conductividadElectrica == other.conductividadElectrica &&
+      estadoPlanta == other.estadoPlanta &&
+      timestamp == other.timestamp;
   }
 
   @override
   String toString() {
-    return 'Plantas{ id: $id, temperatura: $temperatura, potencialHidrogeno: $potencialHidrogeno, oxigenoDisuelto: $oxigenoDisuelto, conductividadElectrica: $conductividadElectrica }';
+    return 'Plantas{ id: $id, temperatura: $temperatura, potencialHidrogeno: $potencialHidrogeno, oxigenoDisuelto: $oxigenoDisuelto, conductividadElectrica: $conductividadElectrica , estadoPlanta: $estadoPlanta, timestamp: $timestamp }';
   }
 
   @override
@@ -67,6 +84,8 @@ class Plantas extends SensoresInvernadero{
       potencialHidrogeno: potencialHidrogeno,
       oxigenoDisuelto: oxigenoDisuelto,
       conductividadElectrica: conductividadElectrica,
+      estadoPlanta: estadoPlanta,
+      timestamp: timestamp
     );
   }
   
@@ -77,11 +96,9 @@ class Plantas extends SensoresInvernadero{
         temperatura: entity.temperatura,
         potencialHidrogeno: entity.potencialHidrogeno,
         oxigenoDisuelto: entity.oxigenoDisuelto,
-        conductividadElectrica: entity.conductividadElectrica
+        conductividadElectrica: entity.conductividadElectrica,
+        estadoPlanta: entity.estadoPlanta,
+        timestamp: entity.timestamp
     );
   }
-
-
-
-
 }
