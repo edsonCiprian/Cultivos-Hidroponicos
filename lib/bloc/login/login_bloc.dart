@@ -54,6 +54,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       try{
         await _repositorioAutenticacion.logInWithEmailAndPassword(
             email: state.email.value,
+            //password: '1234567');
             password: state.password.value);
         emit(state.copyWith(status: FormzSubmissionStatus.success));
       }on Exception catch(_){

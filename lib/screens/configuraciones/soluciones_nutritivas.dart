@@ -115,11 +115,11 @@ class _NutrientSolutionCard extends StatelessWidget {
                   icon: const Icon(Icons.restart_alt_outlined, color: Colors.blue,),
                   onPressed: ()async{
                     switch(tagName){
-                      case "acidoCitrico":  {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(acidoCitrico: nsAux)));}break;
-                      case "acidoFosforico":{context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(acidoFosforico: nsAux)));}break;
-                      case "solucionA":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(solucionA: nsAux)));}break;
-                      case "solucionB":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(solucionB: nsAux)));}break;
-                      case "solucionC":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(solucionC: nsAux)));}break;
+                      case "acidoCitrico":  {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadAcidoCitrico: 0)));}break;
+                      case "acidoFosforico":{context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadAcidoFosforico: 0)));}break;
+                      case "solucionA":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadSolucionA: 0)));}break;
+                      case "solucionB":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadSolucionB: 0)));}break;
+                      case "solucionC":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadSolucionC: 0)));}break;
                     }
                   },),
               ),

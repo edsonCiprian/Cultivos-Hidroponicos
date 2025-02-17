@@ -9,16 +9,22 @@ class PlantasEntity extends SensoresEntity{
   final double? potencialHidrogeno;
   final double? oxigenoDisuelto;
   final double? conductividadElectrica;
+  final bool? estadoPlanta;
+  final Timestamp? timestamp;
 
   PlantasEntity({
     String? id,
     double? temperatura,
     double? potencialHidrogeno,
-    double?oxigenoDisuelto,
-    double?conductividadElectrica,
+    double? oxigenoDisuelto,
+    double? conductividadElectrica,
+    bool? estadoPlanta,
+    Timestamp? timestamp
   }): this.potencialHidrogeno = potencialHidrogeno ?? 0,
       this.oxigenoDisuelto = oxigenoDisuelto ?? 0,
       this.conductividadElectrica = conductividadElectrica ?? 0,
+      this.estadoPlanta = estadoPlanta ?? true, // true: valores correctos/false:valores a corregir
+      this.timestamp = timestamp ?? Timestamp.now(),
       super(id: id, temperatura: temperatura);
 
   static PlantasEntity empty = PlantasEntity(id: '');
@@ -33,18 +39,19 @@ class PlantasEntity extends SensoresEntity{
       'potencialHidrogeno': this.potencialHidrogeno,
       'oxigenoDisuelto': this.oxigenoDisuelto,
       'conductividadElectrica': this.conductividadElectrica,
-
+      'estadoPlanta': this.estadoPlanta,
+      'timestamp': this.timestamp
     };
   }
 
   @override
   // TODO: implement props
-  List<Object?> get props => [id, temperatura, potencialHidrogeno, oxigenoDisuelto, conductividadElectrica];
+  List<Object?> get props => [id, temperatura, potencialHidrogeno, oxigenoDisuelto, conductividadElectrica, estadoPlanta, timestamp];
 
   @override
   String toString() {
     return 'PlantasEntity { id: $id, temperatura: $temperatura, potencialHidrogeno: $potencialHidrogeno,'
-        'oxigenoDisuelto: $oxigenoDisuelto, conductividadElectrica: $conductividadElectrica}';
+        'oxigenoDisuelto: $oxigenoDisuelto, conductividadElectrica: $conductividadElectrica, estadoPlanta: $estadoPlanta, timestamp: $timestamp }';
   }
 
   static PlantasEntity fromJson(Map<String, Object> json) {
@@ -54,7 +61,8 @@ class PlantasEntity extends SensoresEntity{
       potencialHidrogeno: json['potencialHidrogeno'] as double,
       oxigenoDisuelto: json['oxigenoDisuelto'] as double,
       conductividadElectrica: json['conductividadElectrica'] as double,
-
+      estadoPlanta: json['estadoPlanta'] as bool,
+      timestamp: json['timestamp'] as Timestamp
     );
   }
 
@@ -71,6 +79,8 @@ class PlantasEntity extends SensoresEntity{
         potencialHidrogeno:  double.parse(data['potencialHidrogeno'].toString()),
         oxigenoDisuelto:  double.parse(data['oxigenoDisuelto'].toString()),
         conductividadElectrica: double.parse(data['conductividadElectrica'].toString()),
+        estadoPlanta: bool.parse(data['estadoPlanta'].toString()),
+        timestamp: data['timestamp'] as Timestamp
       );
     }
 
@@ -83,6 +93,8 @@ class PlantasEntity extends SensoresEntity{
       'potencialHidrogeno': potencialHidrogeno,
       'oxigenoDisuelto': oxigenoDisuelto,
       'conductividadElectrica': conductividadElectrica,
+      'estadoPlanta': estadoPlanta,
+      'timestamp': timestamp
     };
   }
 

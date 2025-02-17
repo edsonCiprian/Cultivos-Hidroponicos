@@ -1,8 +1,8 @@
 export 'sensores/sensores.dart';
 export 'sensor_status/sensor_status.dart';
-export 'sensor_settings/sensor_range_settings_entity.dart';
+export 'sensor_settings/configuracion_sensor_entity.dart';
 export 'generic_entity.dart';
-export 'nutrient_solution/nutrient_solution_entity.dart';
+export 'nutrient_solution/solucion_nutritiva.dart';
 export 'users/users_entity.dart';
 export 'recipes/recipe_entity.dart';
 export 'recipes/alimentos_entity.dart';
