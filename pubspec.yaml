@@ -44,6 +44,7 @@ dependencies:
   formz: ^0.8.0
   firebase: ^9.0.3
   messaging: ^0.3.1
+  firebase_messaging: ^15.2.3
 
 dev_dependencies:
   flutter_test:

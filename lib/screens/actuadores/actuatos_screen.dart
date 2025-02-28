@@ -32,7 +32,7 @@ class _ActuatorsGridViewState extends State<ActuatorsGridView> with SingleTicker
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:  AppBar(
-        title:  Text("Actuadores status",style: TextStyle(color: Colors.black)),
+        title:  Text("Actuadores statuuuusss",style: TextStyle(color: Colors.black)),
         backgroundColor: Color(0xffd9eafc),
         //d9eafc
         //eff4f9
@@ -165,58 +165,58 @@ String _GenerarValorAMostrar(String etiqueta, String valor){
     case "temperatura":
       {
         return valor +" °C";
-      }break;
+      }
     case "humedad":{
       return valor + " %";
-    }break;
+    }
     case "luz":{
       return valor + " lux";
-    }break;
+    }
     case "tempMedio":{
       return valor + " °C";
-    }break;
+    }
     default :{
       return valor;
-    }break;
+    }
   }
 }
 String GenerarIcono(String etiqueta){
   Icon icono;
   double _size = 40;
   switch (etiqueta){
-    case "cePlantas":
+    case "cePlanta":
       {
-        return "assets/speed.png";
-      }break;
+        return "assets/sped.png";
+      }
     case "ceTanque":{
       return  "assets/ce-meter.png";
-    }break;
+    }
     case "humedadMedio":{
       return "assets/humidity-1.png";
-    }break;
+    }
     case "luzMedio":{
       return "assets/brightness.png";
-    }break;
+    }
     case "odPlantas":{
       return "assets/oxygen-saturation.png";
-    }break;
+    }
     case "phPlantas":{
       return "assets/ph-meter.png";
-    }break;
+    }
     case "phTanque":{
       return "assets/ph.png";
-    }break;
+    }
     case "ds18b":{
       return "assets/humidity-sensor.png";
-    }break;
+    }
     case "luz":{
       return "assets/brightness.png";
-    }break;
+    }
     case "temperatura":{
       return "assets/warm.png";
-    }break;
+    }
     default :{
       return "assets/metering.png";
-    }break;
+    }
   }
 }
