@@ -7,3 +7,4 @@ export 'users/users_entity.dart';
 export 'recipes/recipe_entity.dart';
 export 'recipes/alimentos_entity.dart';
 export 'vitamin_D_intake/registro_consumo_entity.dart';
+export 'app_request/peticiones_app_entity.dart';

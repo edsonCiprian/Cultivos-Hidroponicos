@@ -25,6 +25,13 @@ class FilteredSensors extends StatelessWidget {
         }
         else if (state is LoadedSensoresState) {
           final sensoresData = state.sensoresData;
+// sensorres data
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Se cargaron ${sensoresData.length} sensores')),
+            );
+          });
+  //
           print("Ejecuta Esto");
           print("Item selecionado ${sensoresData.length}");
           // return GerminadorItem();

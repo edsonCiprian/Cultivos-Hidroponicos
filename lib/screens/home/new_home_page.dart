@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hydro_app/bloc/censar_datos/censar_datos_bloc.dart';
 import 'package:realtime_repository/realtime_repository.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../bloc/blocs.dart';
+import '../../widgets/reportes/censar_datos_button.dart';
 import '../../widgets/reportes/grafico.dart';
 import '../../widgets/reportes/selector.dart';
 import '../../widgets/reportes/test.dart';
 import '../reportes_sensores/filtered_sensor.dart';
 
 class HomePage1 extends StatelessWidget {
-
-
   //Constructor
     const HomePage1({Key? key,
     }) :super(key: key);
@@ -37,30 +38,41 @@ class HomePage1 extends StatelessWidget {
         drawer: _getDrawer(context),
       /*body: Actuadores(),
       SplashScreen(),*/
-      body: BlocProvider<SelectReportBloc>(
-          create: (context) => SelectReportBloc(sensoresBloc: context.read<SensoresBloc>()),
+      body: MultiBlocProvider(
+        providers: [
+          BlocProvider<SelectReportBloc>(
+            create: (context) => SelectReportBloc(sensoresBloc: context.read<SensoresBloc>()),
+          ),
+          BlocProvider<CensarDatosBloc>(
+            create: (context) => CensarDatosBloc(),
+          ),
+        ],
           child: SafeArea(
-                  child: Column(
-                    children: [
-                      SelectorDeFechas(),
-                      GraficoReportes(),
-                      ListaReportes1(),
-                      BlocBuilder<SelectReportBloc,SelectReportState>(
-                          builder: (context, state){
-                          if(state is ListaDeReportesCargado){
-                            print("Path del reporte");
-                            print(state.path);
-                            context.read<SensoresBloc>().add(LoadSensores(state.path));
-                            return FilteredSensors(path: state.path,);
-                          }
-                          else{
-                            return FilteredSensors(path: "germinador",);
-                          }
-                        }
-                      ),
-
-
-                    ],
+            child: Column(
+              children: [
+                SelectorDeFechas(),
+                GraficoReportes(),
+                ListaReportes1(),
+                CensarDatosButton(
+                  censarDatos: PeticionesAppEntity(
+                  codigoTarea: 1,
+                  descripcionTarea: 'Censar datos',
+                  estadoTarea: 'pendiente',
+                  timestamp: Timestamp.now(),
+                  )
+                ),
+                BlocBuilder<SelectReportBloc,SelectReportState>(
+                    builder: (context, state){
+                    if(state is ListaDeReportesCargado){
+                      context.read<SensoresBloc>().add(LoadSensores(state.path));
+                      return FilteredSensors(path: state.path,);
+                    }
+                    else{
+                      return FilteredSensors(path: "germinador",);
+                    }
+                  }
+                ),
+              ],
             ),
           ),
         ),
