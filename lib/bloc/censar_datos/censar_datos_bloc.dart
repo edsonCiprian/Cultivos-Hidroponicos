@@ -17,16 +17,33 @@ class CensarDatosBloc extends Bloc<CensarDatosEvent, CensarDatosState> {
   FutureOr<void> _onSaveDocument(
       SaveDatosCensados event,
       Emitter<CensarDatosState> emit
-  ) async{
+  ) async {
+    int codigoTarea = 0;
+    if(event.accion == 'plantas'){
+      codigoTarea = 1;
+    } else if(event.accion == 'tanque'){
+      codigoTarea = 2;
+    } else if(event.accion == 'medio'){
+      codigoTarea = 3;
+    } else if(event.accion == 'germinador'){
+      codigoTarea = 4;
+    }
+    final PeticionesAppEntity censarDatos = await PeticionesAppEntity(
+      codigoTarea: codigoTarea,
+      descripcionTarea: event.accion,
+      estadoTarea: 'pendiente',
+      timestamp: Timestamp.now(),
+    );
     emit(CensarDatosSaving());
+
     try{
       await _firestore
           .collection('PeticionesApp')
-          .doc(event.censarDatos.id)
-          .set(event.censarDatos.toMap());
+          .doc(censarDatos.id)
+          .set(censarDatos.toMap());
       emit(CensarDatosSaved());
     }on FirebaseException catch(e){
-      emit(CensarDatosError(e.message ?? 'Error desconocido'));
+      emit(CensarDatosError(e.message ?? 'Error'));
     }
   }
 }

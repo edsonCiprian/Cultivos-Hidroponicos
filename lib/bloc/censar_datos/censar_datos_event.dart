@@ -5,9 +5,9 @@ abstract class CensarDatosEvent extends Equatable {
 }
 
 class SaveDatosCensados extends CensarDatosEvent{
-  final PeticionesAppEntity censarDatos;
-  const SaveDatosCensados(this.censarDatos);
+  final String accion;
+  const SaveDatosCensados(this.accion);
 
   @override
-  List<Object?> get props => [censarDatos];
+  List<Object?> get props => [accion];
 }

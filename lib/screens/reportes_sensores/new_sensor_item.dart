@@ -66,7 +66,6 @@ class SensorItemsTest extends StatelessWidget {
           ],
         ),
       ),
-      // subtitle: Text("34"),
     );
   }
   Icon _VerificarRegistro(String etiqueta){
@@ -100,19 +99,19 @@ class SensorItemsTest extends StatelessWidget {
       case "temperatura":
         {
           return valor +" °C";
-        }break;
+        }
       case "humedad":{
         return valor + " %";
-      }break;
+      }
       case "luz":{
         return valor + " lux";
-      }break;
+      }
       case "tempMedio":{
         return valor + " °C";
-      }break;
+      }
       default :{
         return valor;
-      }break;
+      }
     }
   }
 }

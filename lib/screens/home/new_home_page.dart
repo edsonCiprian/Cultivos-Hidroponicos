@@ -53,13 +53,14 @@ class HomePage1 extends StatelessWidget {
                 SelectorDeFechas(),
                 GraficoReportes(),
                 ListaReportes1(),
-                CensarDatosButton(
-                  censarDatos: PeticionesAppEntity(
-                  codigoTarea: 1,
-                  descripcionTarea: 'Censar datos',
-                  estadoTarea: 'pendiente',
-                  timestamp: Timestamp.now(),
-                  )
+                BlocBuilder<SelectReportBloc, SelectReportState>(
+                  builder: (context, state) {
+                    if(state is ListaDeReportesCargado){
+                      return CensarDatosButton(accion: state.path);
+                    } else {
+                      return CensarDatosButton(accion: 'plantas');
+                    }
+                  }
                 ),
                 BlocBuilder<SelectReportBloc,SelectReportState>(
                     builder: (context, state){
