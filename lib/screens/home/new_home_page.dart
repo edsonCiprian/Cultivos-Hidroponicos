@@ -23,6 +23,7 @@ class HomePage1 extends StatelessWidget {
     Germinador germinador = Germinador();
     // final texttheme = Theme.of(context).textTheme;
     final user = context.select((AppBloc bloc) => bloc.state.user);
+
     return Scaffold(
         appBar: AppBar(
           title: const Text("Home"),
@@ -44,11 +45,25 @@ class HomePage1 extends StatelessWidget {
                     children: [
                       SelectorDeFechas(),
                       GraficoReportes(),
-                      ListaReportes1(),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ListaReportes1(),
+                          ElevatedButton(
+                            onPressed: () {
+
+                                _rtdbSensoresRepository.enviarPeticionLectura(1);
+
+
+                            },
+                            child: const Text("Censar"),
+                          )
+                        ],
+                      ),
                       BlocBuilder<SelectReportBloc,SelectReportState>(
                           builder: (context, state){
                           if(state is ListaDeReportesCargado){
-                            print("Path del reporte");
+                            print("Path del reporte****");
                             print(state.path);
                             context.read<SensoresBloc>().add(LoadSensores(state.path));
                             return FilteredSensors(path: state.path,);

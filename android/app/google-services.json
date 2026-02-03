@@ -8,12 +8,20 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1068450810592:android:c5356721e0d3d30d451e85",
+        "mobilesdk_app_id": "1:1068450810592:android:5c005838f4dd5bb9451e85",
         "android_client_info": {
           "package_name": "com.example.hydro_app"
         }
       },
       "oauth_client": [
+        {
+          "client_id": "1068450810592-f2q4uq5mpg1mgaps8lllgbu05ve0s6t0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hydro_app",
+            "certificate_hash": "a4c00d353a13a2f6587a01bab1aadc19d22e2d9f"
+          }
+        },
         {
           "client_id": "1068450810592-vlnlej55t4fe4gl69b3d57c04g8s7uo5.apps.googleusercontent.com",
           "client_type": 3

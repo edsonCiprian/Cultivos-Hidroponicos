@@ -24,6 +24,7 @@ class FilteredSensors extends StatelessWidget {
 
         }
         else if (state is LoadedSensoresState) {
+
           final sensoresData = state.sensoresData;
           print("Ejecuta Esto");
           print("Item selecionado ${sensoresData.length}");
@@ -34,7 +35,9 @@ class FilteredSensors extends StatelessWidget {
               itemCount: sensoresData.length,
               itemBuilder: (context, index) {
                 final data = sensoresData[index];
+
                 return SensorItemsTest(
+
                   germinadorCollection: data,
 
                 );

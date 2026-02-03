@@ -7,6 +7,7 @@ import 'package:realtime_repository/src/entities/entities.dart';
 import 'package:realtime_repository/src/entities/sensor_status/medio_status_entity.dart';
 import 'package:realtime_repository/src/models/models.dart';
 import 'package:realtime_repository/src/sensores_repository.dart';
+import 'package:uuid/uuid.dart';
 
 import '../realtime_repository.dart';
 
@@ -25,17 +26,34 @@ class RtdbSensoresRepository implements SensoresRepository{
     // TODO: implement deleteSensorData
     throw UnimplementedError();
   }
+  Future<void> enviarPeticionLectura(int codigoTarea) async {
+    final peticion = {
+      "codigoTarea": 1,
+      "descripcionTarea": "Rosmery --- ",
+      "estadoTarea": "pendiente",
+      "timestamp": FieldValue.serverTimestamp(),
+    };
 
+    await FirebaseFirestore.instance
+        .collection("PeticionesApp")
+        .doc("0920919c-36e1-4f18-bf1a-5fab489f9eb2")
+        .set(peticion);
+  }
   @override
   Stream<List<Sensores>> sensoresData(String path) {
+    // Envio de la petición de lectura a Raspberry
+
+    // return fbInstance.add(firestoreCollection.toEntity().toFBDocument());
+
     //germinadorCollection = FirebaseFirestore.instance.collection(path);
     var germinadorCollection = FirebaseFirestore.instance.collection((path));
     print(path);
 
+
     // TODO: implement sensoresData
     switch (path){
       case "medio":{
-        return germinadorCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -45,7 +63,7 @@ class RtdbSensoresRepository implements SensoresRepository{
       }break;
 
       case "germinador":{
-        return germinadorCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           return snapshot.docs.map((doc) {
             return Germinador.fromEntity(GerminadorEntity.fromSnapshot(doc));
@@ -53,16 +71,15 @@ class RtdbSensoresRepository implements SensoresRepository{
         });
       }break;
       case "plantas":{
-        return germinadorCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
-          // print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
             return Plantas.fromEntity(PlantasEntity.fromSnapshot(doc));
           }).toList();
         });
       }break;
     case "tanque":{
-      return germinadorCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+      return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
       map((snapshot) {
         // print(snapshot.docs.toString());
         return snapshot.docs.map((doc) {
@@ -71,7 +88,7 @@ class RtdbSensoresRepository implements SensoresRepository{
       });
     }break;
       default:{
-        return germinadorCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           return snapshot.docs.map((doc) {
             return Germinador.fromEntity(GerminadorEntity.fromSnapshot(doc));
@@ -239,7 +256,7 @@ class RtdbSensoresRepository implements SensoresRepository{
     var germinadorCollection = FirebaseFirestore.instance.collection((path));
     print(path);
     // TODO: implement SensoresRangeSettings
-    return germinadorCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+    return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
     map((snapshot) {
       //print(snapshot.docs.toString());
       return snapshot.docs.map((doc) {
@@ -313,7 +330,7 @@ class RtdbSensoresRepository implements SensoresRepository{
     // TODO: implement readCollection
     switch (path){
       case "medio":{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -322,7 +339,7 @@ class RtdbSensoresRepository implements SensoresRepository{
         });
       }break;
       case "tanque":{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -331,7 +348,7 @@ class RtdbSensoresRepository implements SensoresRepository{
         });
       }break;
       case "plantas":{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -340,7 +357,7 @@ class RtdbSensoresRepository implements SensoresRepository{
         });
       }break;
       case "germinador":{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -350,7 +367,7 @@ class RtdbSensoresRepository implements SensoresRepository{
       }break;
 
       case "RangoSensores":{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -360,7 +377,7 @@ class RtdbSensoresRepository implements SensoresRepository{
         });
       }break;
       case "SolucionNutritiva":{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -371,7 +388,7 @@ class RtdbSensoresRepository implements SensoresRepository{
       }break;
 
       case "Recetas":{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(nroElementos).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(nroElementos).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
@@ -413,7 +430,7 @@ class RtdbSensoresRepository implements SensoresRepository{
       }break;
 
       default:{
-        return firestoreCollection.orderBy('timeStamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           return snapshot.docs.map((doc) {
             return MedioModels.fromEntity(MedioEntity.fromSnapshot(doc));
@@ -584,7 +601,7 @@ class RtdbSensoresRepository implements SensoresRepository{
       case "Recetas":{
         return firestoreCollection
             .where('userID', isEqualTo: userID)
-            .orderBy('timeStamp', descending: true)
+            .orderBy('timestamp', descending: true)
             .limit(nroElementos)
             .snapshots()
             .map((snapshot) {
@@ -603,9 +620,9 @@ class RtdbSensoresRepository implements SensoresRepository{
         print(finDelDia);
         print(userID);
         return firestoreCollection
-            .where('timeStamp', isGreaterThanOrEqualTo: inicioDelDia, isLessThan: finDelDia)
+            .where('timestamp', isGreaterThanOrEqualTo: inicioDelDia, isLessThan: finDelDia)
             .where('userID', isEqualTo: userID) // Filtrar por el ID del usuario
-            .orderBy('timeStamp', descending: true)
+            .orderBy('timestamp', descending: true)
             .snapshots()
             .map((snapshot) {
           return snapshot.docs.map((doc) {
@@ -620,9 +637,9 @@ class RtdbSensoresRepository implements SensoresRepository{
         final DateTime xDiasAtras = inicioDelDiaActual.subtract(Duration(days: nroElementos)); // Reemplaza 'x' por el número de días que desees retroceder
 
         return firestoreCollection
-            .where('timeStamp', isGreaterThanOrEqualTo: xDiasAtras)
+            .where('timestamp', isGreaterThanOrEqualTo: xDiasAtras)
             .where('userID', isEqualTo: userID) // Filtrar por el ID del usuario
-            .orderBy('timeStamp', descending: true)
+            .orderBy('timestamp', descending: true)
             .snapshots()
             .map((snapshot) {
           return snapshot.docs.map((doc) {
