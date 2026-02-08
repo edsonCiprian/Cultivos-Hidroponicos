@@ -67,7 +67,6 @@ class SensorItemsTest extends StatelessWidget {
           ],
         ),
       ),
-      // subtitle: Text("34"),
     );
   }
   Icon _VerificarRegistro(String etiqueta){
@@ -75,24 +74,24 @@ class SensorItemsTest extends StatelessWidget {
     double _size = 28;
     switch (etiqueta){
       case "temperatura":
-        {
-          return Icon(FontAwesomeIcons.temperatureHigh, size: _size,color:Colors.lightBlueAccent);
-        }break;
+      {
+        return Icon(FontAwesomeIcons.temperatureHigh, size: _size,color:Colors.lightBlueAccent);
+      }
       case "humedad":{
         return Icon(FontAwesomeIcons.thermometerEmpty, size: _size, color:Colors.blueGrey);
-      }break;
+      }
       case "luz":{
         return Icon(FontAwesomeIcons.sun, size: _size, color: Colors.amber,);
-      }break;
+      }
       case "tempMedio":{
         return Icon(FontAwesomeIcons.thermometerEmpty, size: _size, color: Colors.lightBlueAccent,);
-      }break;
+      }
       case "timeStamp":{
         return Icon(Icons.watch_later_outlined, size: _size, color: Colors.lightBlueAccent,);
-      }break;
+      }
       default :{
         return Icon(Icons.sensors, size: _size);
-      }break;
+      }
     }
   }
 
@@ -101,19 +100,19 @@ class SensorItemsTest extends StatelessWidget {
       case "temperatura":
         {
           return valor +" °C";
-        }break;
+        }
       case "humedad":{
         return valor + " %";
-      }break;
+      }
       case "luz":{
         return valor + " lux";
-      }break;
+      }
       case "tempMedio":{
         return valor + " °C";
-      }break;
+      }
       default :{
         return valor;
-      }break;
+      }
     }
   }
 }

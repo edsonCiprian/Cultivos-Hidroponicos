@@ -92,6 +92,16 @@ class PeticionesAppEntity extends GenericEntity{
     };
   }
 
+  Map<String, Object?> toMap() {
+    return {
+      'id': id,
+      'codigoTarea': codigoTarea,
+      'descripcionTarea': descripcionTarea,
+      'estadoTarea': estadoTarea,
+      'timestamp': timestamp,
+    };
+  }
+
   @override
   bool? get stringify => throw UnimplementedError();
 }

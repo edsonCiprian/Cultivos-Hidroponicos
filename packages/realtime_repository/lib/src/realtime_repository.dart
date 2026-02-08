@@ -47,7 +47,7 @@ class RtdbSensoresRepository implements SensoresRepository{
 
     //germinadorCollection = FirebaseFirestore.instance.collection(path);
     var germinadorCollection = FirebaseFirestore.instance.collection((path));
-    print(path);
+    print("datos de la ruta " + path);
 
 
     // TODO: implement sensoresData
@@ -60,7 +60,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return MedioModels.fromEntity(MedioEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
 
       case "germinador":{
         return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
@@ -69,7 +69,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Germinador.fromEntity(GerminadorEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
       case "plantas":{
         return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
@@ -77,7 +77,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Plantas.fromEntity(PlantasEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
     case "tanque":{
       return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
       map((snapshot) {
@@ -86,7 +86,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           return Tanque.fromEntity(TanqueEntity.fromSnapshot(doc));
         }).toList();
       });
-    }break;
+    }
       default:{
         return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
@@ -117,7 +117,7 @@ class RtdbSensoresRepository implements SensoresRepository{
         map((snapshot) {
             return MedioStatus.fromEntity(MedioStatusEntity.fromSnapshot(snapshot));
           });
-      }break;
+      }
 
       case "germinador":{
         return germinadorCollection.snapshots().
@@ -125,26 +125,26 @@ class RtdbSensoresRepository implements SensoresRepository{
             return GerminadorStatus.fromEntity(GerminadorStatusEntity.fromSnapshot(snapshot));
           });
 
-      }break;
+      }
       case "plantas":{
         return germinadorCollection.snapshots().
         map((snapshot) {
             return PlantasStatus.fromEntity(PlantasStatusEntity.fromSnapshot(snapshot));
           });
-      }break;
+      }
       case "tanque":{
         return germinadorCollection.snapshots().
         map((snapshot) {
             return TanqueStatus.fromEntity(TanqueStatusEntity.fromSnapshot(snapshot));
           });
-      }break;
+      }
       case "hidroponico":{
         return germinadorCollection.snapshots().
         map((snapshot) {
           return HidroponicStatus.fromEntity(HydroponicStatusEntity.fromSnapshot(snapshot));
         });
 
-      }break;
+      }
       default:{
         return germinadorCollection.snapshots().
         map((snapshot) {
@@ -177,7 +177,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           );
           return (data);
         }
-        break;
+        
       case "plantas":
         {
           var data;
@@ -191,7 +191,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           );
           return (data);
         }
-        break;
+        
       case "medio":
         {
           var data;
@@ -204,7 +204,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           );
           return (data);
         }
-        break;
+        
       case "tanque":
         {
           var data;
@@ -217,7 +217,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           );
           return (data);
         }
-        break;
+        
       case "hidroponico":
         {
           var data;
@@ -230,7 +230,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           );
           return (data);
         }
-        break;
+        
       default:
         {
           var data;
@@ -281,14 +281,14 @@ class RtdbSensoresRepository implements SensoresRepository{
                 return GerminadorStatus.fromEntity(GerminadorStatusEntity.fromSnapshot(snapshot));
               });
 
-            }break;
+            }
             case "hidroponico":{
               return firestoreCollection.snapshots().
               map((snapshot) {
                 return HidroponicStatus.fromEntity(HydroponicStatusEntity.fromSnapshot(snapshot));
               });
 
-            }break;
+            }
             default:{
               return firestoreCollection.snapshots().
               map((snapshot) {
@@ -297,10 +297,10 @@ class RtdbSensoresRepository implements SensoresRepository{
             }
           }
 
-        }break;
+        }
         case "Arduino": {
-          break;
-        }break;
+          
+        }
         case "Users":{
 
           return firestoreCollection.snapshots().
@@ -308,7 +308,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Usuario.fromEntity(UsuarioEntity.fromSnapshot(snapshot));
           });
 
-        }break;
+        }
       }
 
       throw UnimplementedError();
@@ -337,7 +337,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return MedioModels.fromEntity(MedioEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
       case "tanque":{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
@@ -346,7 +346,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Tanque.fromEntity(TanqueEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
       case "plantas":{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
@@ -355,7 +355,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Plantas.fromEntity(PlantasEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
       case "germinador":{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
@@ -364,7 +364,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Germinador.fromEntity(GerminadorEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
 
       case "RangoSensores":{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
@@ -375,7 +375,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return SensoresRangeSettings.fromEntity(SensoresRangeSettingsEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
       case "SolucionNutritiva":{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
@@ -385,7 +385,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return NutrientSolutionCollection.fromEntity(NutrientSolutionEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
 
       case "Recetas":{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(nroElementos).snapshots().
@@ -396,7 +396,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Receta.fromEntity(RecetaEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
       case "menuSemanal_des":
       case "menuSemanal_alm":
       case "menuSemanal_mer":
@@ -427,7 +427,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           return alimentos;
         });
 
-      }break;
+      }
 
       default:{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
@@ -477,8 +477,8 @@ class RtdbSensoresRepository implements SensoresRepository{
     var crudCollection = firestoreCollection as NutrientSolutionCollection;
     // return fbInstance.add(firestoreCollection.toEntity().toFBDocument());
     return fbInstance.add((firestoreCollection.copyWith(timestamp: Timestamp.now())).toEntity().toFBDocument());
-    
-    
+
+
   }
 
 
@@ -503,7 +503,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           }).toList();
           return alimentos;
         });
-      }break;
+      }
       case "menuSemanal_des":
       case "menuSemanal_alm":
       case "menuSemanal_mer":
@@ -534,7 +534,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           return alimentos;
         });
 
-      }break;
+      }
 
       default:{
         return firestoreCollection
@@ -566,7 +566,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           print(recetas.length);
           return recetas;
         });
-      }break;
+      }
       case "Alimentos": {
         return firestoreCollection.snapshots().map((querySnapshot) {
           final alimento = querySnapshot.docs.map((doc) {
@@ -577,7 +577,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           print(alimento.length);
           return alimento;
         });
-      }break;
+      }
       default:{
         return firestoreCollection.snapshots().map((querySnapshot) {
           final recetas = querySnapshot.docs.map((doc) {
@@ -609,7 +609,7 @@ class RtdbSensoresRepository implements SensoresRepository{
             return Receta.fromEntity(RecetaEntity.fromSnapshot(doc));
           }).toList();
         });
-      }break;
+      }
       case "RegistroConsumo":{
 
         final DateTime now = DateTime.now();

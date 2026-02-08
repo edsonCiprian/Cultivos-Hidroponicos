@@ -27,16 +27,12 @@ class SelectReportBloc extends Bloc<SelectReportEvent, SelectReportState> {
   FutureOr<void> _onLoadSelectedReport(LoadSelectedReport event, Emitter<SelectReportState> emit) async{
     try{
       if (event.filtro1 == "Germinador") {
-        print("El estado se encuentra aqui Ger");
         emit(ListaDeReportesCargado("germinador"));
       } else if (event.filtro1 == "Tanque") {
-        print("El estado se encuentra aqui Tanque");
         emit(ListaDeReportesCargado("tanque"));
       } else if (event.filtro1 == "Medio") {
-        print("El estado se encuentra aqui Medio");
         emit(ListaDeReportesCargado("medio"));
       } else if (event.filtro1 == "Plantas") {
-        print("El estado se encuentra aqui Plantas");
         emit(ListaDeReportesCargado("plantas"));
       }
     }on Exception{

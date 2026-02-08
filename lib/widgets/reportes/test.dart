@@ -12,7 +12,7 @@ class ListaReportes1 extends StatefulWidget {
 }
 
 class _ListaReportes1State extends State<ListaReportes1> {
-  String dropdownDefaultValue = "Germinador";
+  String dropdownDefaultValue = "Plantas";
 
   @override
   Widget build(BuildContext context) {

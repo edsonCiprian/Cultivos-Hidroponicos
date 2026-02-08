@@ -26,8 +26,16 @@ class FilteredSensors extends StatelessWidget {
         else if (state is LoadedSensoresState) {
 
           final sensoresData = state.sensoresData;
+/* sensorres data
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Se cargaron ${sensoresData.length} sensores')),
+            );
+          });
+  */
           print("Ejecuta Esto");
           print("Item selecionado ${sensoresData.length}");
+
           // return GerminadorItem();
           return Expanded(
               child: ListView.builder(
@@ -35,6 +43,7 @@ class FilteredSensors extends StatelessWidget {
               itemCount: sensoresData.length,
               itemBuilder: (context, index) {
                 final data = sensoresData[index];
+                print("dataaaa ${data.toString()}");
 
                 return SensorItemsTest(
 

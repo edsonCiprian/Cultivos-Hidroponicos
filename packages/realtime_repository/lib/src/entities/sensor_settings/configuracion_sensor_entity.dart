@@ -57,6 +57,8 @@ class SensoresRangeSettingsEntity extends GenericEntity{
   final int? periodoEspera;
   final int? tiempoRecirculacionPrincipal;
   final int? tiempoRecirculacionMezcla;
+  final double? capacidadAgua;
+  final double? solucionNutritiva;
   final Timestamp? timestamp;
 
   SensoresRangeSettingsEntity({
@@ -70,6 +72,8 @@ class SensoresRangeSettingsEntity extends GenericEntity{
     int? periodoEspera,
     int? tiempoRecirculacionPrincipal,
     int? tiempoRecirculacionMezcla,
+    double? capacidadAgua,
+    double? solucionNutritiva,
     Timestamp? timestamp,
   }):
       this.id = id?? Uuid().v4(),
@@ -82,6 +86,8 @@ class SensoresRangeSettingsEntity extends GenericEntity{
       this.periodoEspera = periodoEspera ?? 0,
       this.tiempoRecirculacionPrincipal = tiempoRecirculacionPrincipal ?? 0,
       this.tiempoRecirculacionMezcla = tiempoRecirculacionMezcla ?? 0,
+      this.capacidadAgua = capacidadAgua ?? 0,
+      this.solucionNutritiva = solucionNutritiva ?? 0,
       this.timestamp = timestamp ?? Timestamp.now();
 
   static SensoresRangeSettingsEntity empty = SensoresRangeSettingsEntity(id: '');
@@ -101,6 +107,8 @@ class SensoresRangeSettingsEntity extends GenericEntity{
       'tiempoRecirculacionPrincipal': this.tiempoRecirculacionPrincipal,
       'tiempoRecirculacionMezcla': this.tiempoRecirculacionMezcla,
       'timestamp': this.timestamp,
+      'capacidadAgua': this.capacidadAgua,
+      'solucionNutritiva': this.solucionNutritiva,
     };
   }
 

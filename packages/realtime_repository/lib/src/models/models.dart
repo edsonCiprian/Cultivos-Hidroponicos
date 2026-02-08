@@ -8,3 +8,4 @@ export 'recipes/ingredients.dart';
 export 'recipes/recipes_model.dart';
 export 'recipes/alimentos_model.dart';
 export 'vitaminDIntake/registro_consumo.dart';
+export 'app_request/peticiones_app.dart';
