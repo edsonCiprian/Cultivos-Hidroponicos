@@ -79,8 +79,12 @@ class PlantasEntity extends SensoresEntity{
         potencialHidrogeno:  double.parse(data['potencialHidrogeno'].toString()),
         oxigenoDisuelto:  double.parse(data['oxigenoDisuelto'].toString()),
         conductividadElectrica: double.parse(data['conductividadElectrica'].toString()),
-        estadoPlanta: bool.parse(data['estadoPlanta'].toString()),
-        timestamp: data['timestamp'] as Timestamp
+          estadoPlanta: (data.containsKey('estadoPlanta') && data['estadoPlanta'] is bool)
+              ? data['estadoPlanta'] as bool
+              : (data['estadoPlanta']?.toString().toLowerCase() == 'true'),
+        timestamp: data['timestamp'] is Timestamp
+            ? data['timestamp'] as Timestamp
+            : Timestamp.now(), // Si `timestamp` es `null`, usa `Timestamp.now()`
       );
     }
 

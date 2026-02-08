@@ -22,6 +22,7 @@ class SensorItemsTest extends StatelessWidget {
       child: _generarListaVariablesFisicas(germinadorCollection),
 
     );
+
   }
 
 

@@ -78,9 +78,13 @@ class TanqueEntity extends SensoresEntity{
         temperatura: double.parse(data['temperatura'].toString()),
         potencialHidrogeno: double.parse(data['potencialHidrogeno'].toString()),
         conductividadElectrica: double.parse(data['conductividadElectrica'].toString()),
-        nivelAgua: double.parse(data['nivelAgua'].toString()),
-        estadoTanque: data['estadoTanque'] as bool,
-        timestamp: data['timestamp'] as Timestamp,
+        nivelAgua: double.tryParse(data['nivelAgua']?.toString() ?? '0.0') ?? 0.0, // Evita errores si el dato es `null`
+        estadoTanque: (data.containsKey('estadoTanque') && data['estadoTanque'] is bool)
+            ? data['estadoTanque'] as bool
+            : (data['estadoTanque']?.toString().toLowerCase() == 'true'), // Convierte a bool si es necesario
+        timestamp: data['timestamp'] is Timestamp
+            ? data['timestamp'] as Timestamp
+            : Timestamp.now(), // Si `timestamp` es `null`, usa `Timestamp.now()`
       );
     }
   }

@@ -55,22 +55,20 @@ class MedioEntity extends SensoresEntity{
     );
   }
 
-  static MedioEntity fromSnapshot(DocumentSnapshot snap){
-    final data = snap.data() as Map;
+  static MedioEntity fromSnapshot(DocumentSnapshot snap) {
+    final data = snap.data() as Map<String, dynamic>?;
 
-    if(data == null){
-      return  throw Exception();
-    }
-    else{
-      return MedioEntity(
-        id: data['id'] as String,
-        temperatura: double.parse(data['temperatura'].toString()),
-        humedad: double.parse(data['humedad'].toString()) ,
-        luz:  data['luz'] as String,
-        precipitacion: double.parse(data['precipitacion'].toString()),
-      );
+    if (data == null) {
+      throw Exception('Documento vacío: ${snap.id}');
     }
 
+    return MedioEntity(
+      id: data['id']?.toString() ?? snap.id,
+      temperatura: (data['temperatura'] ?? 0).toDouble(),
+      humedad: (data['humedad'] ?? 0).toDouble(),
+      luz: data['luz']?.toString() ?? 'N/A',
+      precipitacion: (data['precipitacion'] ?? 0).toDouble(),
+    );
   }
 
   Map<String, Object?> toDocument() {

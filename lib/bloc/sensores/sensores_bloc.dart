@@ -8,10 +8,10 @@ part 'sensores_event.dart';
 part 'sensores_state.dart';
 
 class SensoresBloc extends Bloc<SensoresEvent, SensoresState> {
-  final SensoresRepository _sensoresRepository;
+  final RtdbSensoresRepository _sensoresRepository;
   StreamSubscription? _sensoresSubscription;
 
-  SensoresBloc({required SensoresRepository sensoresRepository}) :
+  SensoresBloc({required RtdbSensoresRepository sensoresRepository}) :
         _sensoresRepository= sensoresRepository,
         super(LoadingSensoresState()) {
     
@@ -30,7 +30,7 @@ class SensoresBloc extends Bloc<SensoresEvent, SensoresState> {
     try{
       emit(LoadingSensoresState());
       _sensoresSubscription?.cancel();
-      _sensoresRepository.sensoresData(event.path).listen(
+      _sensoresSubscription = _sensoresRepository.sensoresData(event.path).listen(
               (sensores)=> add(UpdatedSensores(sensores)));
 
     }on Exception{
@@ -45,6 +45,7 @@ class SensoresBloc extends Bloc<SensoresEvent, SensoresState> {
   @override
   Future<void> close() {
     // TODO: implement close
+    _sensoresSubscription?.cancel();
     return super.close();
   }
 }

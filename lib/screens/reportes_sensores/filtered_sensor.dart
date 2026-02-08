@@ -24,6 +24,7 @@ class FilteredSensors extends StatelessWidget {
 
         }
         else if (state is LoadedSensoresState) {
+
           final sensoresData = state.sensoresData;
 /* sensorres data
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -43,7 +44,9 @@ class FilteredSensors extends StatelessWidget {
               itemBuilder: (context, index) {
                 final data = sensoresData[index];
                 print("dataaaa ${data.toString()}");
+
                 return SensorItemsTest(
+
                   germinadorCollection: data,
 
                 );
