@@ -48,46 +48,37 @@ class HomePage1 extends StatelessWidget {
             create: (context) => CensarDatosBloc(),
           ),
         ],
-          child: SafeArea(
-                  child: Column(
-                    children: [
-                      SelectorDeFechas(),
-                      GraficoReportes(),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          ListaReportes1(),
-                          ElevatedButton(
-                            onPressed: () {
-
-                                _rtdbSensoresRepository.enviarPeticionLectura(1);
-
-
-                            },
-                            child: const Text("Censar"),
-                          )
-                        ],
-                      ),
-                      BlocBuilder<SelectReportBloc,SelectReportState>(
-                          builder: (context, state){
-                          if(state is ListaDeReportesCargado){
-                            print("Path del reporte****");
-                            print(state.path);
-                            context.read<SensoresBloc>().add(LoadSensores(state.path));
-                            return FilteredSensors(path: state.path,);
-                          }
-                          else{
-                            return FilteredSensors(path: "germinador",);
-                          }
-                        }
-                      ),
-
-
-                    ],
+          child: SafeArea(child: SafeArea(
+            child: Column(
+              children: [
+                SelectorDeFechas(),
+                GraficoReportes(),
+                ListaReportes1(),
+                BlocBuilder<SelectReportBloc, SelectReportState>(
+                  builder: (context, state) {
+                    if(state is ListaDeReportesCargado){
+                      return CensarDatosButton(accion: state.path);
+                    } else {
+                      return CensarDatosButton(accion: 'plantas');
+                    }
+                  }
+                ),
+                BlocBuilder<SelectReportBloc,SelectReportState>(
+                    builder: (context, state){
+                    if(state is ListaDeReportesCargado){
+                      context.read<SensoresBloc>().add(LoadSensores(state.path));
+                      return FilteredSensors(path: state.path,);
+                    }
+                    else{
+                      return FilteredSensors(path: "germinador",);
+                    }
+                  }
+                ),
+              ],
             ),
           ),
         ),
-
+      ),
         /*bottomNavigationBar: BottomAppBar(
           notchMargin: 8.0,
           shape: CircularNotchedRectangle(
