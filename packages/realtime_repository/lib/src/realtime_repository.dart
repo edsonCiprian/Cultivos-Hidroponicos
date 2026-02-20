@@ -366,11 +366,12 @@ class RtdbSensoresRepository implements SensoresRepository{
         });
       }
 
-      case "RangoSensores":{
+      case "ConfiguracionSistema":{
         return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
         map((snapshot) {
           //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
+            print("Jonathan perro********************************");
             print(doc.data());
             return SensoresRangeSettings.fromEntity(SensoresRangeSettingsEntity.fromSnapshot(doc));
           }).toList();

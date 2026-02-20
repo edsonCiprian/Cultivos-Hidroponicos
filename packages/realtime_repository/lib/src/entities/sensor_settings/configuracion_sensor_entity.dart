@@ -26,8 +26,8 @@ class SensorSettingRange extends Equatable{
   bool get isNotEmpty => this != SensorSettingRange.empty;
   static SensorSettingRange fromJson(Map<String,dynamic> sensorMap){
     return SensorSettingRange(
-        valorMinimo : double.tryParse(sensorMap['valorMinimo'].toString()),
-        valorMaximo : double.tryParse(sensorMap['valorMaximo'].toString()),
+      valorMinimo: (sensorMap['max_value'] as num?)?.toDouble() ?? 20,
+      valorMaximo: (sensorMap['min_value'] as num?)?.toDouble() ?? 0.0,
     );
   }
 
@@ -142,7 +142,9 @@ class SensoresRangeSettingsEntity extends GenericEntity{
 
   static SensoresRangeSettingsEntity fromSnapshot(DocumentSnapshot snap){
     final data = snap.data() as Map;
-
+    print("************************************************ h1");
+  print(data["humedad"].runtimeType);
+  print(data['humedad']);
     if(data == null){
 
       return  throw Exception();

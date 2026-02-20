@@ -15,83 +15,85 @@ class SensoresRange extends StatefulWidget {
   State<SensoresRange> createState() => _SensoresRangeState();
 }
 
-class _SensoresRangeState extends State<SensoresRange> {
+  class _SensoresRangeState extends State<SensoresRange> {
 
-  final List<String> _itemNameController = [];
-  List<bool> _value = [];
+    final List<String> _itemNameController = [];
+    List<bool> _value = [];
 
-  @override
-  void initState() {
+    @override
+    void initState() {
 
-    // TODO: implement initState
-    for(int i = 0; i<7;i++){
-      _value.add(false);
-      _itemNameController.add("0");
+      // TODO: implement initState
+      for(int i = 0; i<6;i++){
+        _value.add(false);
+        _itemNameController.add("0");
+      }
+      context.read<CrudFirestoreBloc>().add(const ReadFirestoreCollectionSnapshot("ConfiguracionSistema",1));
+      super.initState();
     }
-    context.read<CrudFirestoreBloc>().add(const ReadFirestoreCollectionSnapshot("RangoSensores",1));
-    super.initState();
-  }
 
-  @override
-  void dispose() {
-    // TODO: implement dispose
-    _itemNameController.clear();
+    @override
+    void dispose() {
+      // TODO: implement dispose
+      _itemNameController.clear();
 
-    super.dispose();
-  }
+      super.dispose();
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("Rango de Sensores", style: TextStyle(color: Colors.black)), backgroundColor: Color(0xffd9eafc),elevation: 0,),
-      backgroundColor: Color(0xffd9eafc),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const Card(
-            elevation: 1,
-            child: ListTile(
-              title: Text("Modo de trabajo"),
-              subtitle: Text("Manual/Automatico"),
-              leading: Icon(Icons.radio_button_checked),
+    @override
+    Widget build(BuildContext context) {
+      return Scaffold(
+        appBar: AppBar(title: const Text("Rango de Sensores", style: TextStyle(color: Colors.black)), backgroundColor: Color(0xffd9eafc),elevation: 0,),
+        backgroundColor: Color(0xffd9eafc),
+        body: ListView(
+          // crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const Card(
+              elevation: 1,
+              child: ListTile(
+                title: Text("Modo de trabajo"),
+                subtitle: Text("Manual/Automatico"),
+                leading: Icon(Icons.radio_button_checked),
+              ),
             ),
-          ),
-          BlocBuilder<CrudFirestoreBloc,CrudFirestoreState>(
+            BlocBuilder<CrudFirestoreBloc,CrudFirestoreState>(
 
-              builder: (context, state){
-                if(state is LoadingCrudFirestoreState){
-                  return LoadingIndicator();
-                }else if(state is LoadedCrudFirestoreCollectionState) {
-                  context.read<SensorRangeSettingsBloc>().add(SensorRangeDocumentLoaded(state.crudCollection[0]));
+                builder: (context, state){
+                  if(state is LoadingCrudFirestoreState){
+                    return LoadingIndicator();
+                  }else if(state is LoadedCrudFirestoreCollectionState) {
+                    context.read<SensorRangeSettingsBloc>().add(SensorRangeDocumentLoaded(state.crudCollection[0]));
 
-                  return BlocBuilder<SensorRangeSettingsBloc, SensorRangeSettingsState>(
-                    buildWhen: (previous, current)=> previous.sensorRange != current.sensorRange,
-                    builder: (context, state) {
-                      return state.sensorRange == null ? const CircularProgressIndicator()
-                          :Expanded(
-                            child: ListView.builder(
-                              //itemCount: state.sensorRange.toEntity().toDocument().length -1 ,
-                              itemCount: 7,
-                              itemBuilder: (context, index){
-                                List keys = state.sensorRange!.toEntity().toDocument().keys.toList();
-                                List values = state.sensorRange!.toEntity().toDocument().values.toList();
+                    return BlocBuilder<SensorRangeSettingsBloc, SensorRangeSettingsState>(
+                      buildWhen: (previous, current)=> previous.sensorRange != current.sensorRange,
+                      builder: (context, state) {
+                        return state.sensorRange == null
+                            ? const CircularProgressIndicator()
+                            : ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: 6,
+                          itemBuilder: (context, index) {
+                            List keys = state.sensorRange!.toEntity().toDocument().keys.toList();
+                            List values = state.sensorRange!.toEntity().toDocument().values.toList();
 
-                                return _generarListadeRango(keys[index+1], values, context, index);
-                              },
-                        ),
-                      );
-                    },
-                  );
-                }else{
-                  return Container();
+                            return _generarListadeRango(
+                                keys[index + 1], values, context, index);
+                          },
+                        );
+
+                      },
+                    );
+                  }else{
+                    return Container();
+                  }
                 }
-              }
-          ),
-        ],
-      ),
+            ),
+          ],
+        ),
 
-    );
-  }
+      );
+    }
 
 
   Widget _generarListadeRango(String key, List<dynamic> range, BuildContext context, int item){
