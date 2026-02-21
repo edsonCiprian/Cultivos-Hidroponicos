@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:realtime_repository/realtime_repository.dart';
 
 
 import '../../bloc/blocs.dart';
@@ -17,6 +18,7 @@ class ConfigHomePageTest extends StatefulWidget {
 }
 
 class _ConfigHomePageState extends State<ConfigHomePageTest> {
+  final RtdbSensoresRepository _rtdbSensoresRepository = RtdbSensoresRepository();
   final List<List> label_inputs = [["Configuraciones", "Modo de trabajo, Rango de Sensores"],
                             ["Sensores", "Lista de Sensores"],
                             ["Actuadores", "Elementos accionables"],
@@ -92,13 +94,45 @@ class _ConfigHomePageState extends State<ConfigHomePageTest> {
       ),
       onTap: (){
         if(index == 0) {
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SensoresRange()));
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => CrudFirestoreBloc(
+                      sensoresRepository: _rtdbSensoresRepository,
+                    ),
+                  ),
+                  BlocProvider(
+                    create: (_) => SensorRangeSettingsBloc(),
+                  ),
+                ],
+                child: const SensoresRange(),
+              ),
+            ),
+          );
         }else if(index==1){
           Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SensoresDetails()));
         }else if(index == 2){
           Navigator.of(context).push(MaterialPageRoute(builder: (context) => const ActuatorsDetails()));
         }else if(index == 3){
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => const NutrientSolutionScreen()));
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => MultiBlocProvider(
+                providers: [
+                  BlocProvider(
+                    create: (_) => CrudFirestoreBloc(
+                      sensoresRepository: _rtdbSensoresRepository,
+                    ),
+                  ),
+                  BlocProvider(
+                    create: (_) => NutrientSolutionBloc(),
+                  ),
+                ],
+                child: const NutrientSolutionScreen(),
+              ),
+            ),
+          );
         }else if(index == 4){
           Navigator.of(context).push(MaterialPageRoute(builder: (context) => const NutrientSolutionScreen()));
         }else if(index == 5){

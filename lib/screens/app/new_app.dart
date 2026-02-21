@@ -33,16 +33,16 @@ class NewApp extends StatelessWidget {
                   sensoresRepository: _rtdbSensoresRepository,
                 )
             ),
-            BlocProvider(
-              create: (_) =>SensoresStatusBloc(
-                  sensoresRepository: _rtdbSensoresRepository),
-            ),
-            BlocProvider(
-              create: (_) => CrudFirestoreBloc(sensoresRepository: _rtdbSensoresRepository),
-            ),
-            BlocProvider(
-                create:(_)=> SensorRangeSettingsBloc()),
-            BlocProvider(create: (_)=>NutrientSolutionBloc()),
+          //   BlocProvider(
+          //     create: (_) =>SensoresStatusBloc(
+          //         sensoresRepository: _rtdbSensoresRepository),
+          //   ),
+          //   BlocProvider(
+          //     create: (_) => CrudFirestoreBloc(sensoresRepository: _rtdbSensoresRepository),
+          //   ),
+          //   BlocProvider(
+          //       create:(_)=> SensorRangeSettingsBloc()),
+          //   BlocProvider(create: (_)=>NutrientSolutionBloc()),
           ],
 
           child: const AppView(),

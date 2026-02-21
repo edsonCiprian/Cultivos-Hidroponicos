@@ -115,11 +115,11 @@ class _NutrientSolutionCard extends StatelessWidget {
                   icon: const Icon(Icons.restart_alt_outlined, color: Colors.blue,),
                   onPressed: ()async{
                     switch(tagName){
-                      case "acidoCitrico":  {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadAcidoCitrico: 0)));}break;
-                      case "acidoFosforico":{context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadAcidoFosforico: 0)));}break;
-                      case "solucionA":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadSolucionA: 0)));}break;
-                      case "solucionB":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadSolucionB: 0)));}break;
-                      case "solucionC":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(cantidadSolucionC: 0)));}break;
+                      case "acidoCitrico":  {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(acidoCitrico: nsAux)));}break;
+                      case "acidoFosforico":{context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(acidoFosforico: nsAux)));}break;
+                      case "solucionA":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(solucionA: nsAux)));}break;
+                      case "solucionB":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(solucionB: nsAux)));}break;
+                      case "solucionC":     {context.read<CrudFirestoreBloc>().add(CreateFirestoreCollection("SolucionNutritiva", nsCollection.copyWith(solucionC: nsAux)));}break;
                     }
                   },),
               ),
@@ -149,52 +149,55 @@ class _NutrientSolutionCard extends StatelessWidget {
 
       builder: (_) {
         var width = MediaQuery.of(_).size.width;
-        return AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(tagName,textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold),),
-            IconButton(
-              onPressed: (){Navigator.of(_, rootNavigator: true).pop();},
-              icon: const Icon(Icons.cancel,),
-              color: Colors.grey[300],
-              iconSize: 31,
-            ),
+        return BlocProvider.value(
+          value:context1.read<NutrientSolutionBloc>(),
+          child: AlertDialog(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(tagName,textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold),),
+                    IconButton(
+                      onPressed: (){Navigator.of(_, rootNavigator: true).pop();},
+                      icon: const Icon(Icons.cancel,),
+                      color: Colors.grey[300],
+                      iconSize: 31,
+                    ),
 
-          ],
-        ),
+                  ],
+                ),
 
-        content: Container(
-          color: Colors.white,
-          height: 180,
-          width: width +50,
-          alignment: Alignment.centerLeft,
-          child: Padding(
-            padding:  const EdgeInsets.all(15.0),
-            child: Column(
+                content: Container(
+                  color: Colors.white,
+                  height: 180,
+                  width: width +50,
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding:  const EdgeInsets.all(15.0),
+                    child: Column(
 
-              //mainAxisAlignment: MainAxisAlignment.spaceAround,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("Capacidad "),
-                const SizedBox(height: 10,),
-                _CapacityValueForm(valueToShow: capacity, residualSolution: residualSolution, pathName: tagName),
-                /*const SizedBox(height: 15,),
-                Text("Solucion restante "),
-                const SizedBox(height: 10,),
-                ResidualNSValueForm(valueToShow: residualSolution, name: tagName)*/
+                      //mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("Capacidad "),
+                        const SizedBox(height: 10,),
+                        _CapacityValueForm(valueToShow: capacity, residualSolution: residualSolution, pathName: tagName),
+                        /*const SizedBox(height: 15,),
+                        Text("Solucion restante "),
+                        const SizedBox(height: 10,),
+                        ResidualNSValueForm(valueToShow: residualSolution, name: tagName)*/
 
-                //TextButton(onPressed: (){}, child: Text("Guardar"))
-              ],
-            ),
-          ),
-        ),
-        actions: [
+                        // TextButton(onPressed: (){}, child: Text("Guardar"))
+                      ],
+                    ),
+                  ),
+                ),
+                actions: [
 
-          _SaveButton(itemName: tagName),
-        ],
-        );
+                  _SaveButton(itemName: tagName),
+                ],
+                ),
+      );
       },
     );
   }

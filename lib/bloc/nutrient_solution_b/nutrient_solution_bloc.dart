@@ -62,15 +62,15 @@ NutrientSolutionCollection _updateValues(String itemName, NutrientSolutionCollec
 
   switch(itemName){
     case "acidoCitrico":
-      {return nutrientSolutionCollection.copyWith(cantidadAcidoCitrico: values,);}break;
+      {return nutrientSolutionCollection.copyWith(acidoCitrico: nutrientSolutionCollection.acidoCitrico,);}break;
     case "acidoFosforico":
-      {return nutrientSolutionCollection.copyWith(cantidadAcidoFosforico: values);}break;
+      {return nutrientSolutionCollection.copyWith(acidoFosforico: nutrientSolutionCollection.acidoFosforico);}break;
     case "solucionA":
-      {return nutrientSolutionCollection.copyWith(cantidadSolucionA: values);}break;
+      {return nutrientSolutionCollection.copyWith(solucionA: nutrientSolutionCollection.solucionA);}break;
     case "solucionB":
-      {return nutrientSolutionCollection.copyWith(cantidadSolucionB: values);}break;
+      {return nutrientSolutionCollection.copyWith(solucionB: nutrientSolutionCollection.solucionB);}break;
     case "solucionC":
-      {return nutrientSolutionCollection.copyWith(cantidadSolucionC: values);}break;
+      {return nutrientSolutionCollection.copyWith(solucionC: nutrientSolutionCollection.solucionC);}break;
 
     default: {return nutrientSolutionCollection;}break;
   }

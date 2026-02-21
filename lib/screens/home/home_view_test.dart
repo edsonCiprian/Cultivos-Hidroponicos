@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydro_app/screens/home/setting_test.dart';
+import 'package:realtime_repository/realtime_repository.dart';
 import '../../bloc/blocs.dart';
 import '../actuadores/actuatos_screen.dart';
 import '../sensores/sensores_screen.dart';
@@ -16,16 +17,16 @@ class HomeScreen12 extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<BottonNavigationBloc>(
       create: (context)=> BottonNavigationBloc(),
-      child: const HomeView(),
+      child:  HomeView(),
     );
   }
 }
 
 class HomeView extends StatelessWidget {
-  const HomeView({
+   HomeView({
     Key? key,
   }) : super(key: key);
-
+  final RtdbSensoresRepository _rtdbSensoresRepository = RtdbSensoresRepository();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,11 +35,12 @@ class HomeView extends StatelessWidget {
             if (state.status == BottonNavigationStatus.settings) {
               return GreenIotHomePage();
             } else if (state.status == BottonNavigationStatus.sensors) {
-              return const SensoresGridView();
+              return BlocProvider(create: (_) => CrudFirestoreBloc(sensoresRepository: _rtdbSensoresRepository), child: const SensoresGridView(),);
             } else if (state.status == BottonNavigationStatus.report) {
               return HomePage1();
             }else if (state.status == BottonNavigationStatus.actuators) {
-              return ActuatorsGridView();
+              return BlocProvider(create: (_) => SensoresStatusBloc(sensoresRepository: _rtdbSensoresRepository), child: const ActuatorsGridView(),);
+              // return ActuatorsGridView();
             }else if (state.status == BottonNavigationStatus.home) {
               return ConfigHomePageTest();
               // return NutrientSolutionScreen();
