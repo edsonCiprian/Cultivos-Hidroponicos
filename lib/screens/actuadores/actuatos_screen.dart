@@ -32,7 +32,7 @@ class _ActuatorsGridViewState extends State<ActuatorsGridView> with SingleTicker
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:  AppBar(
-        title:  Text("Actuadores statuuuusss",style: TextStyle(color: Colors.black)),
+        title:  Text("Estado de Actuadores",style: TextStyle(color: Colors.black)),
         backgroundColor: Color(0xffd9eafc),
         //d9eafc
         //eff4f9

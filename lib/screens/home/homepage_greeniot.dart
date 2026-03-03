@@ -17,8 +17,7 @@ class _GreenIotHomePageState extends State<GreenIotHomePage> {
         children: [
           Container(
             height: 150,
-            color: Colors.black,
-            child: Image.asset("assets/logo.png", height: 120),
+            child: Image.asset("assets/logo_oficial.png", height: 120),
           ),
           Expanded(
             child: GridView.count(

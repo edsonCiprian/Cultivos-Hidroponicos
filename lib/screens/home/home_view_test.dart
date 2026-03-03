@@ -66,17 +66,17 @@ class CustomBottonNavBar extends StatelessWidget {
           elevation: 0,
           currentIndex: state.index,
           type: BottomNavigationBarType.fixed,
-          selectedItemColor: Colors.red,
+          selectedItemColor: Colors.white,
           selectedFontSize: 15,
           unselectedFontSize: 12,
           backgroundColor: Colors.black,
 
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.settings, color: Colors.white,), label: "Settings"),
-            BottomNavigationBarItem(icon: Icon(Icons.sensors, color: Colors.white), label: "Sensors"),
-            BottomNavigationBarItem(icon: Icon(Icons.report, color: Colors.white), label: "Reports"),
-            BottomNavigationBarItem(icon: Icon(Icons.edgesensor_high_sharp, color: Colors.white), label: "Actuators"),
-            BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.white), label: "Home"),
+            BottomNavigationBarItem(icon: Icon(Icons.settings, color: Colors.white,), label: "Ajustes"),
+            BottomNavigationBarItem(icon: Icon(Icons.sensors, color: Colors.white), label: "Sensores"),
+            BottomNavigationBarItem(icon: Icon(Icons.report, color: Colors.white), label: "Reportes"),
+            BottomNavigationBarItem(icon: Icon(Icons.edgesensor_high_sharp, color: Colors.white), label: "Actuadores"),
+            BottomNavigationBarItem(icon: Icon(Icons.home, color: Colors.white), label: "Inicio"),
           ],
 
           onTap: (index) {

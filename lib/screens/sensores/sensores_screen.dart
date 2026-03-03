@@ -34,7 +34,7 @@ class _SensoresGridViewState extends State<SensoresGridView> with SingleTickerPr
   Widget build(BuildContext context) {
     return Scaffold(
       appBar:  AppBar(
-        title:  Text("Sensores status",style: TextStyle(color: Colors.black)),
+        title:  Text("Estado de Sensores",style: TextStyle(color: Colors.black)),
         backgroundColor: Color(0xffd9eafc),
         //d9eafc
         //eff4f9
