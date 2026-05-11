@@ -65,10 +65,11 @@ class CrudFirestoreBloc extends Bloc<CrudFirestoreEvent, CrudFirestoreState> {
   }
 
   FutureOr<void> _onReadFirestoreCollectionSnapshot(ReadFirestoreCollectionSnapshot event, Emitter<CrudFirestoreState> emit)async {
+    await _streamSubscription?.cancel();
     try{
       emit(LoadingCrudFirestoreState());
       //_streamSubscription?.cancel();
-      await _sensoresRepository.readCollectionSnapshot(event.collectionPath, event.nroElementos).listen(
+      await  _sensoresRepository.readCollectionSnapshot(event.collectionPath, event.nroElementos).listen(
               (genericCollection) => add(CollectionLoaded(genericCollection)));
     }on Exception{
       emit(FailLoadingCrudFirestoreState());
