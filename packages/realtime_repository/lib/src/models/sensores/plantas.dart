@@ -46,6 +46,19 @@ class Plantas extends SensoresInvernadero{
     );
   }
 
+  factory Plantas.fromFirestore(DocumentSnapshot doc) {
+    final data = doc.data() as Map<String, dynamic>;
+    return Plantas(
+      id: doc.id,
+      temperatura: data['temperatura'],
+      potencialHidrogeno: data['potencialHidrogeno'],
+      oxigenoDisuelto: data['oxigenoDisuelto'],
+      conductividadElectrica: data['conductividadElectrica'],
+      estadoPlanta: data['estadoPlanta'],
+      timestamp: data['timestamp']
+    );
+  }
+
   @override
   // TODO: implement hashCode
   int get hashCode {

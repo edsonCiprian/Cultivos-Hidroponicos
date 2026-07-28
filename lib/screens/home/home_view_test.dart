@@ -5,8 +5,8 @@ import 'package:realtime_repository/realtime_repository.dart';
 import '../../bloc/blocs.dart';
 import '../actuadores/actuatos_screen.dart';
 import '../sensores/sensores_screen.dart';
-import 'homepage_greeniot.dart';
 import 'new_home_page.dart';
+import 'dashboard.dart';
 
 
 class HomeScreen12 extends StatelessWidget {
@@ -33,7 +33,10 @@ class HomeView extends StatelessWidget {
       body: BlocBuilder<BottonNavigationBloc, BottonNavigationState>(
           builder: (context, state) {
             if (state.status == BottonNavigationStatus.settings) {
-              return GreenIotHomePage();
+              return RepositoryProvider<SensoresRepository>.value(
+                value: _rtdbSensoresRepository,
+                child: const DashboardPage(),
+              );
             } else if (state.status == BottonNavigationStatus.sensors) {
               return BlocProvider(create: (_) => CrudFirestoreBloc(sensoresRepository: _rtdbSensoresRepository), child: const SensoresGridView(),);
             } else if (state.status == BottonNavigationStatus.report) {
