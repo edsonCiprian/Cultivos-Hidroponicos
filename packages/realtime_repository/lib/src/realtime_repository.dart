@@ -78,7 +78,7 @@ class RtdbSensoresRepository implements SensoresRepository{
           }).toList();
         });
       }
-    case "tanque":{
+      case "tanque":{
       return germinadorCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
       map((snapshot) {
         // print(snapshot.docs.toString());
@@ -95,6 +95,54 @@ class RtdbSensoresRepository implements SensoresRepository{
           }).toList();
         });
       }
+    }
+  }
+
+  @override
+  Stream<List<Sensores>> sensoresDataByDay(String path, {DateTime? day}) {
+    final targetDay = day ?? DateTime.now();
+    final startOfDay = DateTime(targetDay.year, targetDay.month, targetDay.day);
+    final endOfDay = startOfDay.add(const Duration(days: 1));
+    final collection = FirebaseFirestore.instance.collection(path);
+
+    final query = collection
+        .where('timestamp', isGreaterThanOrEqualTo: Timestamp.fromDate(startOfDay))
+        .where('timestamp', isLessThan: Timestamp.fromDate(endOfDay))
+        .orderBy('timestamp');
+
+    switch (path) {
+      case 'plantas':
+        return query.snapshots().map((snapshot) {
+          return snapshot.docs
+              .map((doc) => Plantas.fromEntity(PlantasEntity.fromSnapshot(doc)))
+              .toList();
+        });
+      case 'tanque':
+        return query.snapshots().map((snapshot) {
+          return snapshot.docs
+              .map((doc) => Tanque.fromEntity(TanqueEntity.fromSnapshot(doc)))
+              .toList();
+        });
+      case 'medio':
+        return query.snapshots().map((snapshot) {
+          return snapshot.docs
+              .map((doc) => MedioModels.fromEntity(MedioEntity.fromSnapshot(doc)))
+              .toList();
+        });
+      case 'germinador':
+        return query.snapshots().map((snapshot) {
+          return snapshot.docs
+              .map((doc) =>
+                  Germinador.fromEntity(GerminadorEntity.fromSnapshot(doc)))
+              .toList();
+        });
+      default:
+        return query.snapshots().map((snapshot) {
+          return snapshot.docs
+              .map((doc) =>
+                  Germinador.fromEntity(GerminadorEntity.fromSnapshot(doc)))
+              .toList();
+        });
     }
   }
 
@@ -298,6 +346,13 @@ class RtdbSensoresRepository implements SensoresRepository{
           }
 
         }
+        case "Actuadores": {
+          return firestoreCollection.snapshots().map((snapshot) {
+            return EstadoActuadoresCollection.fromEntity(
+              EstadoActuadoresEntity.fromSnapshot(snapshot),
+            );
+          });
+        }
         case "Arduino": {
           
         }
@@ -348,9 +403,8 @@ class RtdbSensoresRepository implements SensoresRepository{
         });
       }
       case "plantas":{
-        return firestoreCollection.orderBy('timestamp',descending: true).limit(1).snapshots().
+        return firestoreCollection.orderBy('timestamp',descending: true).limit(nroElementos).snapshots().
         map((snapshot) {
-          //print(snapshot.docs.toString());
           return snapshot.docs.map((doc) {
             return Plantas.fromEntity(PlantasEntity.fromSnapshot(doc));
           }).toList();

@@ -1,0 +1,31 @@
+{
+  "id": "a47440a5-c794-4821-bd62-859ec5c77b19",
+  "conductividadElectrica": {
+    "min_value": 1500,
+    "max_value": 2000
+  },
+  "humedad": {
+    "min_value": 50,
+    "max_value": 70
+  },
+  "lux": {
+    "min_value": 10000,
+    "max_value": 30000
+  },
+  "oxigenoDisuelto": {
+    "min_value": 3,
+    "max_value": 9
+  },
+  "potencialHidrogeno": {
+    "min_value": 5.5,
+    "max_value": 6.5
+  },
+  "tempAgua": {
+    "min_value": 18,
+    "max_value": 25
+  },
+  "periodoEspera": 15,
+  "tiempoRecirculacionPrincipal": 1,
+  "tiempoRecirculacionMezcla": 1,
+  "timestamp": "2025-02-17T01:11:08.849000+00:00"
+}

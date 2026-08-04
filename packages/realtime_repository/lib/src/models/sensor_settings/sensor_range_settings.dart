@@ -152,4 +152,42 @@ class SensoresRangeSettings extends GenericCollection{
       timestamp: entity.timestamp,
     );
   }
+
+  /// Compara lecturas de plantas contra los rangos configurados.
+  /// Si un rango no está configurado (0/0), se ignora ese sensor.
+  bool isPlantHealthy(Plantas plant) {
+    final checks = <bool>[
+      if (potencialHidrogeno?.isConfigured == true)
+        potencialHidrogeno!.contains(plant.potencialHidrogeno ?? 0),
+      if (oxigenoDisuelto?.isConfigured == true)
+        oxigenoDisuelto!.contains(plant.oxigenoDisuelto ?? 0),
+      if (conductividadElectrica?.isConfigured == true)
+        conductividadElectrica!.contains(plant.conductividadElectrica ?? 0),
+      if (tempAgua?.isConfigured == true)
+        tempAgua!.contains(plant.temperatura),
+    ];
+    if (checks.isEmpty) {
+      return plant.estadoPlanta ?? true;
+    }
+    return checks.every((ok) => ok);
+  }
+
+  SensorSettingRange? rangeFor(String key) {
+    switch (key) {
+      case 'conductividadElectrica':
+        return conductividadElectrica;
+      case 'humedad':
+        return humedad;
+      case 'lux':
+        return lux;
+      case 'oxigenoDisuelto':
+        return oxigenoDisuelto;
+      case 'potencialHidrogeno':
+        return potencialHidrogeno;
+      case 'tempAgua':
+        return tempAgua;
+      default:
+        return null;
+    }
+  }
 }

@@ -24,11 +24,24 @@ class SensorSettingRange extends Equatable{
   static  const empty =  SensorSettingRange(valorMinimo: 0, valorMaximo: 0);
   bool get isEmpty => this !=SensorSettingRange.empty;
   bool get isNotEmpty => this != SensorSettingRange.empty;
-  static SensorSettingRange fromJson(Map<String,dynamic> sensorMap){
-    return SensorSettingRange(
-      valorMinimo: (sensorMap['max_value'] as num?)?.toDouble() ?? 20,
-      valorMaximo: (sensorMap['min_value'] as num?)?.toDouble() ?? 0.0,
-    );
+  static SensorSettingRange fromJson(Map<String, dynamic> sensorMap) {
+    final min = (sensorMap['valorMinimo'] as num?)?.toDouble()
+        ?? (sensorMap['min_value'] as num?)?.toDouble()
+        ?? 0.0;
+    final max = (sensorMap['valorMaximo'] as num?)?.toDouble()
+        ?? (sensorMap['max_value'] as num?)?.toDouble()
+        ?? 0.0;
+    return SensorSettingRange(valorMinimo: min, valorMaximo: max);
+  }
+
+  bool get isConfigured =>
+      valorMinimo != null &&
+      valorMaximo != null &&
+      !(valorMinimo == 0 && valorMaximo == 0);
+
+  bool contains(double value) {
+    if (!isConfigured) return true;
+    return value >= (valorMinimo ?? value) && value <= (valorMaximo ?? value);
   }
 
   Map<String, Object?> toDocument(){
@@ -140,32 +153,35 @@ class SensoresRangeSettingsEntity extends GenericEntity{
     );
   }
 
-  static SensoresRangeSettingsEntity fromSnapshot(DocumentSnapshot snap){
-    final data = snap.data() as Map;
-    print("************************************************ h1");
-  print(data["humedad"].runtimeType);
-  print(data['humedad']);
-    if(data == null){
-
-      return  throw Exception();
+  static SensorSettingRange _rangeFrom(dynamic raw) {
+    if (raw is Map) {
+      return SensorSettingRange.fromJson(Map<String, dynamic>.from(raw));
     }
-    else{
-      return SensoresRangeSettingsEntity(
-        id: data['id'] ,
-        conductividadElectrica: (SensorSettingRange.fromJson(data['conductividadElectrica'])),
+    return SensorSettingRange.empty;
+  }
 
-        humedad: (SensorSettingRange.fromJson(data['humedad'])),
-        lux: (SensorSettingRange.fromJson(data['lux'])),
-        oxigenoDisuelto: (SensorSettingRange.fromJson(data['oxigenoDisuelto'])),
-        potencialHidrogeno: (SensorSettingRange.fromJson(data['potencialHidrogeno'])),
-        tempAgua: (SensorSettingRange.fromJson(data['tempAgua'])),
-        periodoEspera: data['periodoEspera'] as int,
-        tiempoRecirculacionPrincipal: data['tiempoRecirculacionPrincipal'] as int,
-        tiempoRecirculacionMezcla: data['tiempoRecirculacionMezcla'] as int,
-        timestamp: data['timestamp'] as Timestamp,
-      );
+  static SensoresRangeSettingsEntity fromSnapshot(DocumentSnapshot snap) {
+    final data = snap.data() as Map<String, dynamic>?;
+    if (data == null) {
+      throw Exception('Documento vacío: ${snap.id}');
     }
-
+    return SensoresRangeSettingsEntity(
+      id: data['id']?.toString() ?? snap.id,
+      conductividadElectrica: _rangeFrom(data['conductividadElectrica']),
+      humedad: _rangeFrom(data['humedad']),
+      lux: _rangeFrom(data['lux']),
+      oxigenoDisuelto: _rangeFrom(data['oxigenoDisuelto']),
+      potencialHidrogeno: _rangeFrom(data['potencialHidrogeno']),
+      tempAgua: _rangeFrom(data['tempAgua']),
+      periodoEspera: (data['periodoEspera'] as num?)?.toInt() ?? 0,
+      tiempoRecirculacionPrincipal:
+          (data['tiempoRecirculacionPrincipal'] as num?)?.toInt() ?? 0,
+      tiempoRecirculacionMezcla:
+          (data['tiempoRecirculacionMezcla'] as num?)?.toInt() ?? 0,
+      timestamp: data['timestamp'] is Timestamp
+          ? data['timestamp'] as Timestamp
+          : Timestamp.now(),
+    );
   }
   Map<String, Object?> toDocument() {
     return {

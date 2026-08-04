@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hydro_app/screens/home/setting_test.dart';
 import 'package:realtime_repository/realtime_repository.dart';
 import '../../bloc/blocs.dart';
 import '../actuadores/actuatos_screen.dart';
 import '../sensores/sensores_screen.dart';
-import 'new_home_page.dart';
 import 'dashboard.dart';
+import 'reportes.dart';
+import 'setting_test.dart';
 
 
 class HomeScreen12 extends StatelessWidget {
@@ -40,10 +40,14 @@ class HomeView extends StatelessWidget {
             } else if (state.status == BottonNavigationStatus.sensors) {
               return BlocProvider(create: (_) => CrudFirestoreBloc(sensoresRepository: _rtdbSensoresRepository), child: const SensoresGridView(),);
             } else if (state.status == BottonNavigationStatus.report) {
-              return HomePage1();
+              return const Reportes();
             }else if (state.status == BottonNavigationStatus.actuators) {
-              return BlocProvider(create: (_) => SensoresStatusBloc(sensoresRepository: _rtdbSensoresRepository), child: const ActuatorsGridView(),);
-              // return ActuatorsGridView();
+              return BlocProvider(
+                create: (_) => CrudFirestoreBloc(
+                  sensoresRepository: _rtdbSensoresRepository,
+                ),
+                child: const ActuatorsGridView(),
+              );
             }else if (state.status == BottonNavigationStatus.home) {
               return ConfigHomePageTest();
               // return NutrientSolutionScreen();

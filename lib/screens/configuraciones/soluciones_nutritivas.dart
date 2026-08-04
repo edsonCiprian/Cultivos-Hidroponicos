@@ -109,7 +109,7 @@ class _NutrientSolutionCard extends StatelessWidget {
             children: [
               ListTile(
                 title: Text(residualSolution,style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold), ),
-                subtitle: const Text("litros", style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic)),
+                subtitle: const Text("ml", style: TextStyle(fontSize: 15, fontStyle: FontStyle.italic)),
                 //leading: Icon(Icons.water_drop, color: Colors.blue),
                 trailing: IconButton(
                   icon: const Icon(Icons.restart_alt_outlined, color: Colors.blue,),
@@ -126,7 +126,7 @@ class _NutrientSolutionCard extends StatelessWidget {
               Text("    $tagName",style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w400),),
               ListTile(
                 title: Text(capacity,style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
-                subtitle: const Text("Capacidad Litros", style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic)),
+                subtitle: const Text("Capacidad ml", style: TextStyle(fontSize: 15, fontStyle: FontStyle.italic)),
                 trailing: IconButton(
                     icon: const Icon(Icons.edit, color: Colors.green,),
                     onPressed: (){

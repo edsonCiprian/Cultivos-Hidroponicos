@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:realtime_repository/realtime_repository.dart';
@@ -40,25 +41,25 @@ class SensorItems extends StatelessWidget {
     List<Widget> childs =[];
     germinadorData.forEach((key, value) {
       if(key !="id"){
-        childs.add(_SensorItem(key.toString(), value.toString()));
+        childs.add(_SensorItem(key.toString(), value));
       }
     });
     return childs;
   }
-  Widget _SensorItem(String name, String valor) {
+  Widget _SensorItem(String name, dynamic valor) {
     Icon iconoDeSensor = _VerificarRegistro(name);
     String newValorToShow = _GenerarValorAMostrar(name, valor);
    return  new  ListTile(
       leading: iconoDeSensor,
       title: Text(
-        name,
+        name == 'timestamp' || name == 'timeStamp' ? 'Fecha / Hora' : name,
         style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 16.0,
         ),),
       subtitle: Text(newValorToShow),
       trailing: Container(
-        width: 90,
+        width: name == 'timestamp' || name == 'timeStamp' ? 150 : 90,
         decoration: BoxDecoration(
             color: Colors.blueAccent.withOpacity(0.15),
             borderRadius: BorderRadius.circular(5.0)
@@ -70,11 +71,10 @@ class SensorItems extends StatelessWidget {
               style: TextStyle(
                   color: Colors.blueAccent,
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0
+                  fontSize: name == 'timestamp' || name == 'timeStamp' ? 12.0 : 16.0
               ),
             )),
       ),
-      // subtitle: Text("34"),
     );
   }
   Icon _VerificarRegistro(String etiqueta){
@@ -94,6 +94,7 @@ class SensorItems extends StatelessWidget {
       case "tempMedio":{
         return Icon(FontAwesomeIcons.thermometerEmpty, size: _size, color: Colors.lightBlueAccent,);
       }break;
+      case "timestamp":
       case "timeStamp":{
         return Icon(Icons.watch_later_outlined, size: _size, color: Colors.lightBlueAccent,);
       }break;
@@ -103,24 +104,42 @@ class SensorItems extends StatelessWidget {
     }
   }
 
-  String _GenerarValorAMostrar(String etiqueta, String valor){
+  String _GenerarValorAMostrar(String etiqueta, dynamic valor){
     switch (etiqueta){
+      case "timestamp":
+      case "timeStamp":
+        return _formatearTimestamp(valor);
       case "temperatura":
         {
-          return valor +" °C";
+          return valor.toString() +" °C";
         }break;
       case "humedad":{
-        return valor + " %";
+        return valor.toString() + " %";
       }break;
       case "luz":{
-        return valor + " lux";
+        return valor.toString() + " lux";
       }break;
       case "tempMedio":{
-        return valor + " °C";
+        return valor.toString() + " °C";
       }break;
       default :{
-        return valor;
+        return valor?.toString() ?? '--';
       }break;
     }
+  }
+
+  String _formatearTimestamp(dynamic valor) {
+    DateTime? date;
+    if (valor is Timestamp) {
+      date = valor.toDate();
+    } else if (valor is DateTime) {
+      date = valor;
+    } else if (valor is String) {
+      date = DateTime.tryParse(valor);
+    }
+    if (date == null) return valor?.toString() ?? '--';
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(date.day)}/${two(date.month)}/${date.year} '
+        '${two(date.hour)}:${two(date.minute)}:${two(date.second)}';
   }
 }

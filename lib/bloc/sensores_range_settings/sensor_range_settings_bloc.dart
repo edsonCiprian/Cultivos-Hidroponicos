@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:form_inputs/form_inputs.dart';
 import 'package:formz/formz.dart';
 import 'package:realtime_repository/realtime_repository.dart';
@@ -13,85 +12,116 @@ part 'sensor_range_settings_event.dart';
 part 'sensor_range_settings_state.dart';
 
 class SensorRangeSettingsBloc extends Bloc<SensorRangeSettingsEvent, SensorRangeSettingsState> {
-  SensorRangeSettingsBloc() : super(SensorRangeSettingsState()) {
-
+  SensorRangeSettingsBloc() : super(const SensorRangeSettingsState()) {
     on<MinValueChanged>(_onMinValueChanged);
     on<MaxValueChanged>(_onMaxValueChanged);
     on<SensorRangeDocumentLoaded>(_onSensorRangeDocumentLoaded);
     on<SaveRangeSubmitted>(_onSaveRangeSubmitted);
   }
 
-  FutureOr<void> _onMinValueChanged(MinValueChanged event, Emitter<SensorRangeSettingsState> emit) {
+  void _onMinValueChanged(MinValueChanged event, Emitter<SensorRangeSettingsState> emit) {
     final minValueInput = MinValue.dirty(event.minValue);
-    emit(
-      state.copyWith(
-        minValue: minValueInput,
-        isValid: Formz.validate([state.maxValue, minValueInput]),
-      ),
+    final isValid = Formz.validate([state.maxValue, minValueInput]);
+    var next = state.copyWith(
+      minValue: minValueInput,
+      isValid: isValid,
+      editingKey: event.path,
     );
+    next = _withUpdatedRange(next, event.path, minValueInput, state.maxValue);
+    emit(next);
   }
 
-  FutureOr<void> _onMaxValueChanged(MaxValueChanged event, Emitter<SensorRangeSettingsState> emit) async{
-
+  void _onMaxValueChanged(MaxValueChanged event, Emitter<SensorRangeSettingsState> emit) {
     final maxValueInput = MinValue.dirty(event.maxValue);
-    emit(
-        state.copyWith(
-        maxValue: maxValueInput,
-        isValid: await Formz.validate([maxValueInput, state.minValue]),
-      ),);
-    SensoresRangeSettings aux = await state.sensorRange as SensoresRangeSettings;
-    SensorSettingRange changes = await SensorSettingRange(
-        valorMinimo: double.parse(state.minValue.value),
-        valorMaximo: double.parse(state.maxValue.value)
+    final isValid = Formz.validate([maxValueInput, state.minValue]);
+    var next = state.copyWith(
+      maxValue: maxValueInput,
+      isValid: isValid,
+      editingKey: event.path,
     );
-
-    emit(await state.copyWith(sensorRange: await _updateValues(event.path, aux, changes)));
+    next = _withUpdatedRange(next, event.path, state.minValue, maxValueInput);
+    emit(next);
   }
 
+  SensorRangeSettingsState _withUpdatedRange(
+    SensorRangeSettingsState current,
+    String path,
+    MinValue minValue,
+    MinValue maxValue,
+  ) {
+    final sensorRange = current.sensorRange;
+    if (sensorRange is! SensoresRangeSettings) return current;
+    if (!minValue.isValid || !maxValue.isValid) return current;
+    if (minValue.value.isEmpty || maxValue.value.isEmpty) return current;
 
+    final min = double.tryParse(minValue.value);
+    final max = double.tryParse(maxValue.value);
+    if (min == null || max == null) return current;
 
-  FutureOr<void> _onSensorRangeDocumentLoaded(SensorRangeDocumentLoaded event, Emitter<SensorRangeSettingsState> emit) {
-    emit(
-      state.copyWith(sensorRange: event.sensorRange),
+    final changes = SensorSettingRange(valorMinimo: min, valorMaximo: max);
+    return current.copyWith(
+      sensorRange: _updateValues(path, sensorRange, changes),
     );
   }
 
-  FutureOr<void> _onSaveRangeSubmitted(SaveRangeSubmitted event, Emitter<SensorRangeSettingsState> emit)async  {
-    print("Item name ");
+  void _onSensorRangeDocumentLoaded(
+      SensorRangeDocumentLoaded event, Emitter<SensorRangeSettingsState> emit) {
+    emit(state.copyWith(sensorRange: event.sensorRange));
+  }
 
-    print(state.sensorRange.toString());
-    if(state.isValid){
-      emit(state.copyWith(status: FormzSubmissionStatus.inProgress));
-      //
-      print(state.sensorRange.toString());
-      CrudFirestoreBloc aux = CrudFirestoreBloc(sensoresRepository: RtdbSensoresRepository());
-      aux.add(await UpdateFirestoreDocument("RangoSensores", state.sensorRange!, event.dataPath));
-      emit(state.copyWith(status: FormzSubmissionStatus.success));
-    }
+  Future<void> _onSaveRangeSubmitted(
+      SaveRangeSubmitted event, Emitter<SensorRangeSettingsState> emit) async {
+    final sensorRange = state.sensorRange;
+    if (sensorRange is! SensoresRangeSettings) return;
 
+    final existing = sensorRange.rangeFor(event.dataPath);
+    final min = state.minValue.isPure || state.minValue.value.isEmpty
+        ? existing?.valorMinimo ?? 0
+        : double.tryParse(state.minValue.value);
+    final max = state.maxValue.isPure || state.maxValue.value.isEmpty
+        ? existing?.valorMaximo ?? 0
+        : double.tryParse(state.maxValue.value);
+
+    if (min == null || max == null) return;
+
+    final updated = _updateValues(
+      event.dataPath,
+      sensorRange,
+      SensorSettingRange(valorMinimo: min, valorMaximo: max),
+    );
+
+    emit(state.copyWith(
+      sensorRange: updated,
+      status: FormzSubmissionStatus.inProgress,
+      isValid: true,
+    ));
+
+    final crudBloc = CrudFirestoreBloc(sensoresRepository: RtdbSensoresRepository());
+    crudBloc.add(UpdateFirestoreDocument('RangoSensores', updated, event.dataPath));
+    emit(state.copyWith(status: FormzSubmissionStatus.success));
   }
 }
 
-SensoresRangeSettings _updateValues(String itemName, SensoresRangeSettings sensorRange, SensorSettingRange values){
-  print("ID from document*****************+");
-  String oldest_id = sensorRange.id;
-  switch(itemName){
-    case "conductividadElectrica":
-      {return sensorRange.copyWith(conductividadElectrica: values, id: oldest_id);}break;
-    case "humedad":
-      {return sensorRange.copyWith(humedad: values);}break;
-    case "lux":
-      {return sensorRange.copyWith(lux: values);}break;
-    case "oxigenoDisuelto":
-      {return sensorRange.copyWith(oxigenoDisuelto: values);}break;
-    case "potencialHidrogeno":
-      {return sensorRange.copyWith(potencialHidrogeno: values);}break;
-    case "tempAgua":
-      {return sensorRange.copyWith(tempAgua: values);}break;
-    /*case "tempMedio":
-      {return sensorRange.copyWith(tempMedio: values);}break;*/
-
-    default: {return sensorRange;}break;
+SensoresRangeSettings _updateValues(
+  String itemName,
+  SensoresRangeSettings sensorRange,
+  SensorSettingRange values,
+) {
+  final oldestId = sensorRange.id;
+  switch (itemName) {
+    case 'conductividadElectrica':
+      return sensorRange.copyWith(conductividadElectrica: values, id: oldestId);
+    case 'humedad':
+      return sensorRange.copyWith(humedad: values, id: oldestId);
+    case 'lux':
+      return sensorRange.copyWith(lux: values, id: oldestId);
+    case 'oxigenoDisuelto':
+      return sensorRange.copyWith(oxigenoDisuelto: values, id: oldestId);
+    case 'potencialHidrogeno':
+      return sensorRange.copyWith(potencialHidrogeno: values, id: oldestId);
+    case 'tempAgua':
+      return sensorRange.copyWith(tempAgua: values, id: oldestId);
+    default:
+      return sensorRange;
   }
-
 }

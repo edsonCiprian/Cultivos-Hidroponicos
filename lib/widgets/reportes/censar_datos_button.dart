@@ -30,8 +30,8 @@ class CensarDatosButton extends StatelessWidget{
               ? null
               : () => context.read<CensarDatosBloc>().add(SaveDatosCensados(accion)),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.indigo[400], // Color sólido
-            foregroundColor: Colors.white, // Color del texto/icono
+            backgroundColor: const Color(0xff03ae94),
+            foregroundColor: Colors.white,
             padding: const EdgeInsets.all(13),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

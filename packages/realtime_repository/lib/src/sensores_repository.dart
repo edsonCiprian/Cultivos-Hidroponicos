@@ -13,6 +13,9 @@ abstract class SensoresRepository {
 
   Stream<List<Sensores>> sensoresData(String path);
 
+  /// Lecturas del día actual ordenadas por timestamp (para gráficos).
+  Stream<List<Sensores>> sensoresDataByDay(String path, {DateTime? day});
+
   Stream<SensoresStatus> ReadSensoresStatus(String path);
   //Stream<SensoresStatus>sensoresState(String path);
   Future <SensoresStatus>sensoresState(String path);

@@ -2,25 +2,34 @@ import 'package:flutter/material.dart';
 
 import '../../screens/sign_up/sign_up_page.dart';
 
-
-
-
 class SignUpButton extends StatelessWidget {
+  const SignUpButton({super.key});
+
+  static const Color _brandGreen = Color(0xFF2E7D32);
+
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      
       onPressed: () => Navigator.of(context).push<void>(SignUpPage.route()),
       style: TextButton.styleFrom(
-        minimumSize: Size(260, 10),
-        // primary: Colors.blue, // Color azul similar al de la imagen
-        padding: EdgeInsets.symmetric(horizontal: 70, vertical: 10),
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: Colors.blue, width: 2), // Bordes azules
-          borderRadius: BorderRadius.circular(25),
+        foregroundColor: _brandGreen,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      ),
+      child: const Text.rich(
+        TextSpan(
+          text: '¿No tienes cuenta? ',
+          style: TextStyle(color: Colors.black54, fontWeight: FontWeight.w400),
+          children: [
+            TextSpan(
+              text: 'Crear cuenta',
+              style: TextStyle(
+                color: _brandGreen,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
         ),
       ),
-      child: const Text('Crear cuenta'),
     );
   }
 }

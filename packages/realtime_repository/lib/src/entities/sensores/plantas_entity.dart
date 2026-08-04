@@ -67,27 +67,25 @@ class PlantasEntity extends SensoresEntity{
   }
 
   static PlantasEntity fromSnapshot(DocumentSnapshot snap){
-    final data = snap.data() as Map;
+    final data = snap.data() as Map<String, dynamic>?;
 
-    if(data == null){
-      return  throw Exception();
-    }
-    else{
-      return PlantasEntity(
-        id: data['id'] as String,
-        temperatura: double.parse(data['temperatura'].toString()),
-        potencialHidrogeno:  double.parse(data['potencialHidrogeno'].toString()),
-        oxigenoDisuelto:  double.parse(data['oxigenoDisuelto'].toString()),
-        conductividadElectrica: double.parse(data['conductividadElectrica'].toString()),
-          estadoPlanta: (data.containsKey('estadoPlanta') && data['estadoPlanta'] is bool)
-              ? data['estadoPlanta'] as bool
-              : (data['estadoPlanta']?.toString().toLowerCase() == 'true'),
-        timestamp: data['timestamp'] is Timestamp
-            ? data['timestamp'] as Timestamp
-            : Timestamp.now(), // Si `timestamp` es `null`, usa `Timestamp.now()`
-      );
+    if (data == null) {
+      throw Exception('Documento vacío: ${snap.id}');
     }
 
+    return PlantasEntity(
+      id: data['id']?.toString() ?? snap.id,
+      temperatura: double.parse((data['temperatura'] ?? 0).toString()),
+      potencialHidrogeno: double.parse((data['potencialHidrogeno'] ?? 0).toString()),
+      oxigenoDisuelto: double.parse((data['oxigenoDisuelto'] ?? 0).toString()),
+      conductividadElectrica: double.parse((data['conductividadElectrica'] ?? 0).toString()),
+      estadoPlanta: (data.containsKey('estadoPlanta') && data['estadoPlanta'] is bool)
+          ? data['estadoPlanta'] as bool
+          : (data['estadoPlanta']?.toString().toLowerCase() == 'true'),
+      timestamp: data['timestamp'] is Timestamp
+          ? data['timestamp'] as Timestamp
+          : Timestamp.now(),
+    );
   }
 
   Map<String, Object?> toDocument() {

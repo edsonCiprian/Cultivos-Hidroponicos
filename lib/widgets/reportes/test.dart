@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-
-import 'package:realtime_repository/realtime_repository.dart';
 
 import '../../bloc/blocs.dart';
 
@@ -12,38 +9,39 @@ class ListaReportes1 extends StatefulWidget {
 }
 
 class _ListaReportes1State extends State<ListaReportes1> {
-  String dropdownDefaultValue = "Plantas";
+  String dropdownDefaultValue = 'Plantas';
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SelectReportBloc, SelectReportState>(
       builder: (context, state) {
-
-          return DropdownButton(
-            value: dropdownDefaultValue,
-            // onTap: ()=>context.read<SelectReportBloc>().add(LoadSelectedReport(dropdownDefaultValue)),
-            icon: const Icon(Icons.graphic_eq,color: Colors.blueAccent,),
-            onChanged: (String? newValue){
-              setState((){
-                dropdownDefaultValue = newValue!;
-                context.read<SelectReportBloc>().add(LoadSelectedReport(dropdownDefaultValue));
-              });
-            },
-
-            items: <String>["Plantas","Tanque", "Medio", 'Germinador']
-                .map<DropdownMenuItem<String>>((String value) {
-              return DropdownMenuItem<String>(
-                value: value,
-                child: Text(value),
-              );
-            }).toList(),
-            style: TextStyle(
-              fontSize: 16.0,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
-          );
-        }
+        return DropdownButton<String>(
+          value: dropdownDefaultValue,
+          underline: Container(height: 1, color: const Color(0xff03ae94)),
+          icon: const Icon(Icons.expand_more, color: Color(0xff03ae94)),
+          onChanged: (String? newValue) {
+            if (newValue == null) return;
+            setState(() {
+              dropdownDefaultValue = newValue;
+            });
+            context
+                .read<SelectReportBloc>()
+                .add(LoadSelectedReport(dropdownDefaultValue));
+          },
+          items: <String>['Plantas', 'Tanque', 'Medio', 'Germinador']
+              .map<DropdownMenuItem<String>>((String value) {
+            return DropdownMenuItem<String>(
+              value: value,
+              child: Text(value),
+            );
+          }).toList(),
+          style: const TextStyle(
+            fontSize: 16.0,
+            fontWeight: FontWeight.bold,
+            color: Colors.black87,
+          ),
+        );
+      },
     );
   }
 }

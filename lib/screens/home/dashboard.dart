@@ -17,7 +17,7 @@ class DashboardPage extends StatelessWidget {
       create: (context) {
         final repo = RepositoryProvider.of<SensoresRepository>(context);
         return DashboardBloc(sensoresRepository: repo)
-          ..add(const LoadDashboard(collectionPath: 'plantas'));
+          ..add(const LoadDashboard(collectionPath: 'plantas', limit: 1));
       },
       child: const DashboardView(),
     );
@@ -39,7 +39,7 @@ class DashboardView extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.refresh, color: Colors.black54),
             onPressed: () => context.read<DashboardBloc>().add(
-              const LoadDashboard(collectionPath: 'plantas'),
+              const LoadDashboard(collectionPath: 'plantas', limit: 1),
             ),
           ),
         ],
@@ -67,7 +67,7 @@ class DashboardView extends StatelessWidget {
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () => context.read<DashboardBloc>().add(
-                        const LoadDashboard(collectionPath: 'plantas'),
+                        const LoadDashboard(collectionPath: 'plantas', limit: 1),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.green,
@@ -106,7 +106,7 @@ class _DashboardContent extends StatelessWidget {
       child: RefreshIndicator(
         onRefresh: () async {
           context.read<DashboardBloc>().add(
-            const LoadDashboard(collectionPath: 'plantas'),
+            const LoadDashboard(collectionPath: 'plantas', limit: 1),
           );
         },
         child: SingleChildScrollView(

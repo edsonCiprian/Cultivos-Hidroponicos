@@ -11,236 +11,320 @@ import '../../widgets/sensores/iconos.dart';
 class SensoresRange extends StatefulWidget {
   const SensoresRange({Key? key}) : super(key: key);
 
+  static const sensorKeys = [
+    'conductividadElectrica',
+    'humedad',
+    'lux',
+    'oxigenoDisuelto',
+    'potencialHidrogeno',
+    'tempAgua',
+  ];
+
   @override
   State<SensoresRange> createState() => _SensoresRangeState();
 }
 
-  class _SensoresRangeState extends State<SensoresRange> {
-
-    final List<String> _itemNameController = [];
-    List<bool> _value = [];
-
-    @override
-    void initState() {
-
-      // TODO: implement initState
-      for(int i = 0; i<6;i++){
-        _value.add(false);
-        _itemNameController.add("0");
-      }
-      context.read<CrudFirestoreBloc>().add(const ReadFirestoreCollectionSnapshot("ConfiguracionSistema",1));
-      super.initState();
-    }
-
-    @override
-    void dispose() {
-      // TODO: implement dispose
-      _itemNameController.clear();
-
-      super.dispose();
-    }
-
-    @override
-    Widget build(BuildContext context) {
-      return Scaffold(
-        appBar: AppBar(title: const Text("Rango de Sensores", style: TextStyle(color: Colors.black)), backgroundColor: Color(0xffd9eafc),elevation: 0,),
-        backgroundColor: Color(0xffd9eafc),
-        body: ListView(
-          // crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Card(
-              elevation: 1,
-              child: ListTile(
-                title: Text("Modo de trabajo"),
-                subtitle: Text("Manual/Automatico"),
-                leading: Icon(Icons.radio_button_checked),
-              ),
-            ),
-            BlocBuilder<CrudFirestoreBloc,CrudFirestoreState>(
-
-                builder: (context, state){
-                  if(state is LoadingCrudFirestoreState){
-                    return LoadingIndicator();
-                  }else if(state is LoadedCrudFirestoreCollectionState) {
-                    context.read<SensorRangeSettingsBloc>().add(SensorRangeDocumentLoaded(state.crudCollection[0]));
-
-                    return BlocBuilder<SensorRangeSettingsBloc, SensorRangeSettingsState>(
-                      buildWhen: (previous, current)=> previous.sensorRange != current.sensorRange,
-                      builder: (context, state) {
-                        return state.sensorRange == null
-                            ? const CircularProgressIndicator()
-                            : ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: 6,
-                          itemBuilder: (context, index) {
-                            List keys = state.sensorRange!.toEntity().toDocument().keys.toList();
-                            List values = state.sensorRange!.toEntity().toDocument().values.toList();
-
-                            return _generarListadeRango(
-                                keys[index + 1], values, context, index);
-                          },
-                        );
-
-                      },
-                    );
-                  }else{
-                    return Container();
-                  }
-                }
-            ),
-          ],
-        ),
-
-      );
-    }
-
-
-  Widget _generarListadeRango(String key, List<dynamic> range, BuildContext context, int item){
-
-    if(key!= "id" && key!="timeStamp") {
-      var aux = range[item+1] as SensorSettingRange;
-      _itemNameController[item] = (key.toString());
-
-      return (_sensorRangeCard(key.toString(), aux.valorMinimo.toString(),
-          aux.valorMaximo.toString(), context, item));
-    }
-    else{
-      return Container();
-    }
-
+class _SensoresRangeState extends State<SensoresRange> {
+  @override
+  void initState() {
+    super.initState();
+    context
+        .read<CrudFirestoreBloc>()
+        .add(const ReadFirestoreCollectionSnapshot('ConfiguracionSistema', 1));
   }
 
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Rango de Sensores', style: TextStyle(color: Colors.black)),
+        backgroundColor: const Color(0xffd9eafc),
+        elevation: 0,
+      ),
+      backgroundColor: const Color(0xffd9eafc),
+      body: ListView(
+        children: [
+          const Card(
+            elevation: 1,
+            child: ListTile(
+              title: Text('Modo de trabajo'),
+              subtitle: Text('Manual/Automatico'),
+              leading: Icon(Icons.radio_button_checked),
+            ),
+          ),
+          BlocConsumer<CrudFirestoreBloc, CrudFirestoreState>(
+            listenWhen: (previous, current) =>
+                current is LoadedCrudFirestoreCollectionState,
+            listener: (context, state) {
+              if (state is LoadedCrudFirestoreCollectionState &&
+                  state.crudCollection.isNotEmpty) {
+                context.read<SensorRangeSettingsBloc>().add(
+                      SensorRangeDocumentLoaded(state.crudCollection[0]),
+                    );
+              }
+            },
+            builder: (context, state) {
+              if (state is LoadingCrudFirestoreState) {
+                return LoadingIndicator();
+              }
+              if (state is LoadedCrudFirestoreCollectionState) {
+                return BlocBuilder<SensorRangeSettingsBloc,
+                    SensorRangeSettingsState>(
+                  buildWhen: (previous, current) =>
+                      previous.sensorRange != current.sensorRange,
+                  builder: (context, rangeState) {
+                    final sensorRange = rangeState.sensorRange;
+                    if (sensorRange is! SensoresRangeSettings) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    return ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: SensoresRange.sensorKeys.length,
+                      itemBuilder: (context, index) {
+                        final key = SensoresRange.sensorKeys[index];
+                        final range = sensorRange.rangeFor(key);
+                        if (range == null) return const SizedBox.shrink();
+                        return _sensorRangeCard(
+                          key,
+                          range.valorMinimo?.toString() ?? '0',
+                          range.valorMaximo?.toString() ?? '0',
+                          context,
+                        );
+                      },
+                    );
+                  },
+                );
+              }
+              return const SizedBox.shrink();
+            },
+          ),
+        ],
+      ),
+    );
+  }
 
-  Widget _sensorRangeCard(String name,String minvalueController, String maxvalueController, BuildContext context, int item){
-    String iconoPath = GenerarIconoSensores(name);
+  Widget _sensorRangeCard(
+    String name,
+    String minvalueController,
+    String maxvalueController,
+    BuildContext context,
+  ) {
+    final iconoPath = GenerarIconoSensores(name);
     return Padding(
       padding: const EdgeInsets.only(top: 8, left: 15, right: 15),
-      child: Container(
+      child: SizedBox(
         height: 110,
-        //width: 120,
         child: Card(
           elevation: 2,
           shape: RoundedRectangleBorder(
-            side: BorderSide(color: Colors.white70, width: 12),
+            side: const BorderSide(color: Colors.white70, width: 12),
             borderRadius: BorderRadius.circular(15),
-
           ),
           child: Column(
-
             children: [
-              const SizedBox(height: 10,),
-              Text(name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
-              const   SizedBox(height: 5,),
+              const SizedBox(height: 10),
+              Text(name,
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 5),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  Image.asset(iconoPath, height: 40, width: 40, ),
-                  const Icon(FontAwesomeIcons.circleMinus, color: Colors.blue,  size: 15,),
-                  _sensorRangeValueBox(minvalueController, item ),
-                  // const Text("max:", textAlign: TextAlign.left),
+                  Image.asset(iconoPath, height: 40, width: 40),
+                  const Icon(FontAwesomeIcons.circleMinus,
+                      color: Colors.blue, size: 20),
+                  _sensorRangeValueBox(minvalueController),
                   const Icon(Icons.add_circle, color: Colors.blue, size: 25),
-                  _sensorRangeValueBox(maxvalueController, item ),
+                  _sensorRangeValueBox(maxvalueController),
                   IconButton(
                     icon: const Icon(Icons.edit),
-                    onPressed: (){
-                      opeDialog(name, minvalueController, maxvalueController, item, context);
+                    onPressed: () {
+                      opeDialog(
+                          name, minvalueController, maxvalueController, context);
                     },
                   ),
                 ],
               ),
             ],
           ),
-
         ),
       ),
     );
   }
-  _updateIntoFirestoreCollection(){
 
-  }
-  Future opeDialog(String name, String minValue, String maxValue, int item, BuildContext context) {
+  Future<void> opeDialog(
+    String name,
+    String minValue,
+    String maxValue,
+    BuildContext context,
+  ) {
+    final sensorRangeBloc = context.read<SensorRangeSettingsBloc>();
+    final iconoPath = GenerarIconoSensores(name);
     return showDialog(
       context: context,
-      barrierDismissible: false,
-
-      builder: (context) {
-        var width = MediaQuery.of(context).size.width;
-        return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-          title: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(name,textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold),),
-              IconButton(
-                onPressed: (){Navigator.of(context, rootNavigator: true).pop();},
-                icon: Icon(Icons.cancel,),
-                color: Colors.grey[300],
-                iconSize: 31,
+      barrierDismissible: true,
+      barrierColor: Colors.black.withValues(alpha: 0.45),
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding:
+              const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+          child: BlocProvider.value(
+            value: sensorRangeBloc,
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 360),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(28),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.12),
+                    blurRadius: 24,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
               ),
-
-            ],
-          ),
-
-          content: Container(
-            color: Colors.white,
-            height: 230,
-            width: width +50,
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding:  EdgeInsets.all(15.0),
               child: Column(
-
-                //mainAxisAlignment: MainAxisAlignment.spaceAround,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text("V. Mínimo "),
-                  const SizedBox(height: 10,),
-                  MinValueForm(valueToShow: minValue),
-                  const SizedBox(height: 15,),
-                  const Text("V. Máximo "),
-                  const SizedBox(height: 10,),
-                  MaxValueForm(valueToShow: maxValue, name:name),
-
-                  //TextButton(onPressed: (){}, child: Text("Guardar"))
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.fromLTRB(20, 18, 8, 18),
+                    decoration: const BoxDecoration(
+                      color: Color(0xffd9eafc),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(28),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          height: 48,
+                          width: 48,
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Image.asset(iconoPath),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Editar rango',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.black54,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                name,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            Navigator.of(context, rootNavigator: true).pop();
+                          },
+                          icon: const Icon(Icons.close_rounded),
+                          color: Colors.black54,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Valor mínimo',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        MinValueForm(valueToShow: minValue, name: name),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Valor máximo',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        MaxValueForm(valueToShow: maxValue, name: name),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () {
+                              Navigator.of(context, rootNavigator: true).pop();
+                            },
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.black54,
+                              side: const BorderSide(color: Color(0xffd9eafc)),
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(35),
+                              ),
+                            ),
+                            child: const Text('Cancelar'),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _SaveButton(itemName: name),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
-          actions: [
-
-            _SaveButton(itemName: name,),
-
-          ],
         );
       },
     );
   }
-  Widget _sensorRangeValueBox(String controlador, int item){
 
+  Widget _sensorRangeValueBox(String controlador) {
     return SizedBox(
       width: 70,
       height: 30,
-
       child: TextField(
-
-        controller: TextEditingController()..text=controlador,
-        /*decoration: const InputDecoration(
-          //alignLabelWithHint: true,
-          //border: OutlineInputBorder(),
-        ),*/
+        controller: TextEditingController()..text = controlador,
         readOnly: true,
         textAlign: TextAlign.left,
         textAlignVertical: TextAlignVertical.center,
       ),
     );
   }
-
 }
 
 class _SaveButton extends StatelessWidget {
   final String itemName;
-
 
   const _SaveButton({
     Key? key,
@@ -250,24 +334,31 @@ class _SaveButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SensorRangeSettingsBloc, SensorRangeSettingsState>(
-      buildWhen: (previous, current)=>previous.status != current.status,
+      buildWhen: (previous, current) => previous.status != current.status,
       builder: (context, state) {
-        return state.status.isInProgress
-            ? const CircularProgressIndicator()
-            :Ink(
-          decoration: const ShapeDecoration(
-            shape: CircleBorder(),
-            color: Colors.blue,
-          ),
-          child: IconButton(
-            onPressed: state.isValid?()
-            async {
-              context.read<SensorRangeSettingsBloc>().add(await SaveRangeSubmitted(itemName));
-              //context.read<CrudFirestoreBloc>().add(await UpdateFirestoreDocument("RangoSensores", state.sensorRange!));
-              Navigator.of(context, rootNavigator: true).pop();
-            }:null,
-            icon: Icon(Icons.save,),
-            color: Colors.white,
+        if (state.status.isInProgress) {
+          return const SizedBox(
+            height: 48,
+            child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          );
+        }
+        return ElevatedButton.icon(
+          onPressed: () {
+            context
+                .read<SensorRangeSettingsBloc>()
+                .add(SaveRangeSubmitted(itemName));
+            Navigator.of(context, rootNavigator: true).pop();
+          },
+          icon: const Icon(Icons.save_rounded, size: 18),
+          label: const Text('Guardar'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xff03ae94),
+            foregroundColor: Colors.white,
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(35),
+            ),
           ),
         );
       },
@@ -275,97 +366,161 @@ class _SaveButton extends StatelessWidget {
   }
 }
 
-class MinValueForm extends StatelessWidget {
+InputDecoration _rangeInputDecoration({
+  required String hintText,
+  required Widget prefixIcon,
+  String? errorText,
+}) {
+  return InputDecoration(
+    filled: true,
+    fillColor: const Color(0xffe4f5eb),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(18),
+      borderSide: BorderSide.none,
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(18),
+      borderSide: BorderSide.none,
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(18),
+      borderSide: const BorderSide(color: Color(0xff03ae94), width: 1.5),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(18),
+      borderSide: const BorderSide(color: Colors.redAccent, width: 1.2),
+    ),
+    hintText: hintText,
+    hintStyle: const TextStyle(color: Colors.black38, fontSize: 14),
+    prefixIcon: prefixIcon,
+    errorText: errorText,
+  );
+}
+
+class MinValueForm extends StatefulWidget {
   final String valueToShow;
+  final String name;
 
   const MinValueForm({
     Key? key,
     required this.valueToShow,
+    required this.name,
   }) : super(key: key);
+
+  @override
+  State<MinValueForm> createState() => _MinValueFormState();
+}
+
+class _MinValueFormState extends State<MinValueForm> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.valueToShow);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context
+          .read<SensorRangeSettingsBloc>()
+          .add(MinValueChanged(widget.valueToShow, widget.name));
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SensorRangeSettingsBloc, SensorRangeSettingsState>(
       builder: (context, state) {
-
         return TextField(
+          controller: _controller,
           maxLines: 1,
-          //controller: minValue,
-          readOnly: false,
           textAlign: TextAlign.left,
           textAlignVertical: TextAlignVertical.center,
-          decoration:  InputDecoration(
-            filled: true,
-            fillColor: Color(0xffe4f5eb),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20.0),
-              borderSide: BorderSide.none,
+          decoration: _rangeInputDecoration(
+            hintText: 'Valor mínimo',
+            prefixIcon: const Icon(
+              FontAwesomeIcons.circleMinus,
+              size: 18,
+              color: Color(0xff03ae94),
             ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20.0),
-              borderSide: BorderSide.none,
-            ),
-
-            hintText: "Nuevo valor Min",
-            labelText: valueToShow,
-            prefixText: ' ',
-            prefixIcon: const Icon(FontAwesomeIcons.circleMinus,size: 20,),
-            errorText: state.minValue.isNotValid? 'datos incorrectos': null,
+            errorText: state.minValue.isNotValid ? 'Dato incorrecto' : null,
           ),
           onChanged: (minValue) {
-            context.read<SensorRangeSettingsBloc>().add(MinValueChanged(minValue));
+            context
+                .read<SensorRangeSettingsBloc>()
+                .add(MinValueChanged(minValue, widget.name));
           },
-          keyboardType: TextInputType.number,
-
-
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
         );
       },
     );
   }
 }
-class MaxValueForm extends StatelessWidget {
+
+class MaxValueForm extends StatefulWidget {
   final String name;
   final String valueToShow;
   const MaxValueForm({
     Key? key,
     required this.valueToShow,
-    required this.name
+    required this.name,
   }) : super(key: key);
+
+  @override
+  State<MaxValueForm> createState() => _MaxValueFormState();
+}
+
+class _MaxValueFormState extends State<MaxValueForm> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.valueToShow);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context
+          .read<SensorRangeSettingsBloc>()
+          .add(MaxValueChanged(widget.valueToShow, widget.name));
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SensorRangeSettingsBloc, SensorRangeSettingsState>(
       builder: (context, state) {
         return TextField(
+          controller: _controller,
           maxLines: 1,
-          //controller: minValue,
-          readOnly: false,
           textAlign: TextAlign.left,
           textAlignVertical: TextAlignVertical.center,
-          decoration:  InputDecoration(
-            filled: true,
-            fillColor: Color(0xffe4f5eb),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20.0),
-              borderSide: BorderSide.none,
+          decoration: _rangeInputDecoration(
+            hintText: 'Valor máximo',
+            prefixIcon: const Icon(
+              Icons.add_circle,
+              size: 22,
+              color: Color(0xff03ae94),
             ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20.0),
-              borderSide: BorderSide.none,
-            ),
-
-            hintText: "Nuevo valor Max.",
-            labelText: valueToShow,
-            prefixText: ' ',
-            prefixIcon: const Icon(Icons.add_circle,),
-            errorText: state.maxValue.isNotValid? 'datos incorrectos': null,
+            errorText: state.maxValue.isNotValid ? 'Dato incorrecto' : null,
           ),
-          onSubmitted: (minValue) {
-            context.read<SensorRangeSettingsBloc>().add(MaxValueChanged(minValue, name));
+          onChanged: (maxValue) {
+            context
+                .read<SensorRangeSettingsBloc>()
+                .add(MaxValueChanged(maxValue, widget.name));
           },
-          keyboardType: TextInputType.number,
-
-
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
         );
       },
     );

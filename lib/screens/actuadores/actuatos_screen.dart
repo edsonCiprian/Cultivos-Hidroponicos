@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../bloc/blocs.dart';
 import 'package:realtime_repository/realtime_repository.dart';
+
+import '../../bloc/blocs.dart';
 import '../../widgets/reportes/loading_indicator.dart';
 
 class ActuatorsGridView extends StatefulWidget {
@@ -11,212 +12,210 @@ class ActuatorsGridView extends StatefulWidget {
   State<ActuatorsGridView> createState() => _ActuatorsGridViewState();
 }
 
-class _ActuatorsGridViewState extends State<ActuatorsGridView> with SingleTickerProviderStateMixin{
+class _ActuatorsGridViewState extends State<ActuatorsGridView>
+    with SingleTickerProviderStateMixin {
   late TabController controller;
-  int _selectedIndex = 0;
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    controller = new TabController(length: 2, vsync: this);
-    context.read<SensoresStatusBloc>().add(LoadSensoresStatusEvent("hidroponico"));
+    controller = TabController(length: 2, vsync: this);
+    context
+        .read<CrudFirestoreBloc>()
+        .add(const ReadFirestoreDocument('hidroponico', 'Actuadores'));
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
     controller.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppBar(
-        title:  Text("Estado de Actuadores",style: TextStyle(color: Colors.black)),
-        backgroundColor: Color(0xffd9eafc),
-        //d9eafc
-        //eff4f9
-
+      appBar: AppBar(
+        title: const Text(
+          'Estado de Actuadores',
+          style: TextStyle(color: Colors.black),
+        ),
+        backgroundColor: const Color(0xffd9eafc),
         elevation: 0,
         centerTitle: true,
-        bottom:   TabBar(
+        bottom: TabBar(
           isScrollable: true,
           controller: controller,
-          padding: EdgeInsets.all(5),
+          padding: const EdgeInsets.all(5),
           indicatorWeight: 2.5,
           indicatorSize: TabBarIndicatorSize.label,
-
-          indicatorPadding: EdgeInsets.all(5.0),
-          indicatorColor: Colors.blue,
+          indicatorPadding: const EdgeInsets.all(5.0),
+          indicatorColor: const Color(0xff03ae94),
           labelColor: Colors.black,
-          onTap: (value){
-            if(value == 0){
-              context.read<SensoresStatusBloc>().add(LoadSensoresStatusEvent("hidroponico"));
-            }else if(value ==1){
-              context.read<SensoresStatusBloc>().add(LoadSensoresStatusEvent("germinador"));
+          onTap: (value) {
+            if (value == 0) {
+              context
+                  .read<CrudFirestoreBloc>()
+                  .add(const ReadFirestoreDocument('hidroponico', 'Actuadores'));
+            } else if (value == 1) {
+              context
+                  .read<CrudFirestoreBloc>()
+                  .add(const ReadFirestoreDocument('germinador', 'Actuadores'));
             }
           },
           tabs: const <Widget>[
-            Tab( text: "Hidroponico",),
-            Tab( text: "Germinador",),
-
+            Tab(text: 'Hidroponico'),
+            Tab(text: 'Germinador'),
           ],
         ),
       ),
-
-      body:   BlocBuilder<SensoresStatusBloc, SensoresStatusState>(
+      body: BlocBuilder<CrudFirestoreBloc, CrudFirestoreState>(
         builder: (context, state) {
-          if (state is LoadingSensoresStatusState) {
-            //To complete, when init the default path was germinator, but not ever.
-            //context.read<SensoresStatusBloc>().add(LoadSensoresStatusEvent("germinador"));
+          if (state is LoadingCrudFirestoreState) {
             return LoadingIndicator();
-          }else if(state is LoadedSensoresStatusState) {
+          }
+          if (state is LoadedCrudFirestoreState) {
             return Container(
-              color: Color(0xffd9eafc),
+              color: const Color(0xffd9eafc),
               child: GridView.count(
                 crossAxisCount: 2,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
-
-                padding: EdgeInsets.all(10),
-                children: _GenerarListadeCards(state.sensoresStatus),
-
+                padding: const EdgeInsets.all(10),
+                children: _generarListaDeCards(state.crudCollection),
               ),
             );
-          }else{
-            return Container();
           }
+          if (state is FailLoadingCrudFirestoreState) {
+            return const Center(
+              child: Text('No se pudo cargar el estado de actuadores'),
+            );
+          }
+          return const SizedBox.shrink();
         },
       ),
     );
   }
 }
 
-List<Widget> _GenerarListadeCards(SensoresStatus sensoresCollections){
-  var sensoresMap = sensoresCollections.toEntity().toDocument() as Map;
-  List<Widget> childs=[];
-  sensoresMap.forEach((key, value) {
-    if(key!= "id" && key!="timeStamp"){
-      childs.add(miCard(key.toString(),value.toString() ));
+List<Widget> _generarListaDeCards(GenericCollection collection) {
+  final data = collection.toEntity().toDocument();
+  final childs = <Widget>[];
+
+  data.forEach((key, value) {
+    if (key == 'id' ||
+        key == 'timestamp' ||
+        key == 'timeStamp' ||
+        key == 'mensaje') {
+      return;
     }
+    childs.add(_ActuatorCard(
+      name: key.toString(),
+      isOn: value == true || value?.toString().toLowerCase() == 'true',
+    ));
   });
   return childs;
 }
-Card miCard(String valor, String name,) {
 
-  String newValueToShow = _GenerarValorAMostrar(name, valor);
-  String pathIcono = GenerarIcono(valor);
-  return Card(
-    shape: RoundedRectangleBorder(
-      side: BorderSide(color: Colors.white70, width: 12),
-      borderRadius: BorderRadius.circular(35),
+class _ActuatorCard extends StatelessWidget {
+  final String name;
+  final bool isOn;
 
-    ),
-    color: Colors.white,
-    margin: EdgeInsets.all(15),
-    elevation: 20 ,
+  const _ActuatorCard({
+    required this.name,
+    required this.isOn,
+  });
 
-    child:  SizedBox(
-      width: 120,
-      height: 120,
-      child: Column(
-
-        children: <Widget>[
-
-          Container(
-
-            height: 40,
-            width: 40,
-            margin: EdgeInsets.all(15),
-            alignment: Alignment.bottomLeft,
-            //alignment: Alignment.topLeft,
-            //child: iconoDeSensor
-            child: Image.asset(pathIcono),
-          ),
-          Container(
-              margin: EdgeInsets.only(left: 30),
-              alignment: Alignment.centerLeft,
-              child: Text(valor, style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 14,
-                  color: Colors.black
-              ))),
-          Container(
-            margin: EdgeInsets.only(left: 30),
-            alignment: Alignment.centerLeft,
-            child: Switch(
-              value: name == 'true' ,
-              activeColor: Colors.green,
-              inactiveTrackColor: Colors.red,
-
-              onChanged:(_)=>{},
-
-            ),
-          ),
-        ],
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: Colors.white70, width: 12),
+        borderRadius: BorderRadius.circular(35),
       ),
-    ),
-  );
-}
-
-
-String _GenerarValorAMostrar(String etiqueta, String valor){
-  switch (etiqueta){
-    case "temperatura":
-      {
-        return valor +" °C";
-      }
-    case "humedad":{
-      return valor + " %";
-    }
-    case "luz":{
-      return valor + " lux";
-    }
-    case "tempMedio":{
-      return valor + " °C";
-    }
-    default :{
-      return valor;
-    }
+      color: Colors.white,
+      margin: const EdgeInsets.all(15),
+      elevation: 20,
+      child: SizedBox(
+        width: 120,
+        height: 120,
+        child: Column(
+          children: <Widget>[
+            Container(
+              height: 40,
+              width: 40,
+              margin: const EdgeInsets.all(15),
+              alignment: Alignment.bottomLeft,
+              child: Icon(
+                _iconForActuator(name),
+                size: 32,
+                color: isOn ? const Color(0xff03ae94) : Colors.black45,
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.only(left: 20, right: 12),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                _labelForActuator(name),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 13,
+                  color: Colors.black,
+                ),
+              ),
+            ),
+            Container(
+              margin: const EdgeInsets.only(left: 20),
+              alignment: Alignment.centerLeft,
+              child: Switch(
+                value: isOn,
+                activeColor: const Color(0xff03ae94),
+                inactiveTrackColor: Colors.red.shade200,
+                onChanged: (_) {},
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
-String GenerarIcono(String etiqueta){
-  Icon icono;
-  double _size = 40;
-  switch (etiqueta){
-    case "cePlanta":
-      {
-        return "assets/sped.png";
-      }
-    case "ceTanque":{
-      return  "assets/ce-meter.png";
-    }
-    case "humedadMedio":{
-      return "assets/humidity-1.png";
-    }
-    case "luzMedio":{
-      return "assets/brightness.png";
-    }
-    case "odPlantas":{
-      return "assets/oxygen-saturation.png";
-    }
-    case "phPlantas":{
-      return "assets/ph-meter.png";
-    }
-    case "phTanque":{
-      return "assets/ph.png";
-    }
-    case "ds18b":{
-      return "assets/humidity-sensor.png";
-    }
-    case "luz":{
-      return "assets/brightness.png";
-    }
-    case "temperatura":{
-      return "assets/warm.png";
-    }
-    default :{
-      return "assets/metering.png";
-    }
+
+String _labelForActuator(String key) {
+  switch (key) {
+    case 'bombaA':
+      return 'Bomba A';
+    case 'bombaB':
+      return 'Bomba B';
+    case 'bombaC':
+      return 'Bomba C';
+    case 'bombaAcidoA':
+      return 'Bomba ácido A';
+    case 'bombaAcidoB':
+      return 'Bomba ácido B';
+    case 'electrobomba':
+      return 'Electrobomba';
+    case 'solenoide':
+      return 'Solenoide';
+    default:
+      return key;
+  }
+}
+
+IconData _iconForActuator(String key) {
+  switch (key) {
+    case 'bombaA':
+    case 'bombaB':
+    case 'bombaC':
+    case 'electrobomba':
+      return Icons.water_drop;
+    case 'bombaAcidoA':
+    case 'bombaAcidoB':
+      return Icons.science;
+    case 'solenoide':
+      return Icons.settings_input_component;
+    default:
+      return Icons.electrical_services;
   }
 }
